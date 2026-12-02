@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Avanya Admin</title>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF7FB;--surface:#fff;--ink:#1E0B2A;--ink-2:#5B4A66;--ink-3:#8C7C96;--line:#E9E0EF;--line-2:#F2ECF6;--plum:#5C1777;--rose:#E53B7A;--lilac:#EEE3F7;--ok:#1A7F50;--okbg:#E2F6EC;--warn:#A0620B;--warnbg:#FFF1DB;--bad:#B3261E;--badbg:#FCE8E6;--grad:linear-gradient(115deg,#5C1777,#A12C84 60%,#E53B7A);--r:14px;--side:248px}
+*{box-sizing:border-box}html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14.5px/1.5 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{margin:0;font-weight:600}h1{font:400 30px/1.15 "DM Serif Display",Georgia,serif}h2{font-size:18px}h3{font-size:15px}
+a{color:var(--plum)}button{font:inherit;color:inherit}
+.muted{color:var(--ink-2);font-size:13px}.tiny{font-size:12px;color:var(--ink-3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 13.5px/1 "DM Sans",sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:#cdbcd8}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--grad);color:#fff;border:0}.btn-primary:hover{filter:brightness(1.05)}
+.btn-dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-danger{color:var(--bad);border-color:#efc9c5}.btn-sm{height:32px;padding:0 12px;font-size:12.5px}.btn-ghost{border-color:transparent;background:none}
+.icon-btn{width:32px;height:32px;padding:0;border-radius:10px}
+input,select,textarea{font:400 14px/1.45 "DM Sans",sans-serif;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus,[contenteditable]:focus{outline:2px solid #C9A6DD;outline-offset:0;border-color:#C9A6DD}
+textarea{resize:vertical;min-height:70px}
+label.lbl{display:block;font-weight:600;font-size:13px;margin:0 0 6px}
+.field{margin-bottom:16px}.field .help{font-size:12px;color:var(--ink-3);margin-top:5px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;background:var(--lilac);color:var(--plum);white-space:nowrap}
+.p-live{background:var(--okbg);color:var(--ok)}.p-draft{background:var(--warnbg);color:var(--warn)}.p-off{background:#EEE;color:#555}.p-bad{background:var(--badbg);color:var(--bad)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
+/* login */
+.login{max-width:420px;margin:10vh auto;padding:32px}.login p{color:var(--ink-2)}.login img{height:40px;margin-bottom:20px}
+/* shell */
+.shell{display:grid;grid-template-columns:var(--side) 1fr;min-height:100vh}
+.side{background:#fff;border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow:auto}
+.side .logo{height:34px;margin:0 8px 18px;align-self:flex-start}
+.nav{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:10px;border:0;background:none;cursor:pointer;font-weight:500;text-align:left;color:var(--ink-2)}
+.nav:hover{background:var(--line-2);color:var(--ink)}.nav[aria-current="page"]{background:var(--lilac);color:var(--plum);font-weight:600}
+.nav svg{width:18px;height:18px;flex:none}.nav .badge{margin-left:auto;background:var(--rose);color:#fff;border-radius:9px;font-size:11px;padding:1px 7px;font-weight:700}
+.side .me{margin-top:auto;border-top:1px solid var(--line);padding:14px 8px 0;display:grid;gap:8px}
+.side .me b{font-size:13px;word-break:break-all}
+.main{min-width:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:14px;padding:16px 28px;border-bottom:1px solid var(--line);background:rgba(250,247,251,.92);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20;flex-wrap:wrap}
+.top h1{font-size:26px;flex:1;min-width:200px}
+.pub{display:flex;align-items:center;gap:10px}
+.pub .count{font-size:13px;color:var(--warn);font-weight:600}
+.view{padding:24px 28px 60px}
+.mnav{display:none}
+/* lists & tables */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.tbl th,.tbl td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line-2);vertical-align:top;font-size:13.5px}
+.tbl th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);font-weight:600;background:#FCFAFD}
+.tbl tr:last-child td{border-bottom:0}.tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:#FCFAFD}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tab{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;font-size:13px}
+.tab[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--rose);color:#fff;font-size:11px;margin-left:6px;padding:0 5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;cursor:pointer;text-align:left;display:grid;gap:6px;transition:border-color .15s,transform .15s}
+.pcard:hover{border-color:#cdbcd8;transform:translateY(-1px)}.pcard h3{font-size:16px}
+/* editor + preview */
+.ed{display:grid;grid-template-columns:minmax(360px,460px) 1fr;gap:20px;align-items:start}
+.ed-form{display:grid;gap:12px;min-width:0}
+.ed-pv{position:sticky;top:86px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;height:calc(100vh - 110px)}
+.pv-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);background:#FCFAFD;flex-wrap:wrap}
+.pv-bar .url{flex:1;min-width:120px;font-size:12px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv-stage{flex:1;overflow:hidden;position:relative;background:#F3EEF6;display:flex;justify-content:center}
+.pv-stage iframe{border:0;background:#fff;transform-origin:top left;position:absolute;top:0;left:0}
+.pv-stage.dev iframe{position:relative;margin:14px auto;box-shadow:0 8px 30px rgba(30,11,42,.15);border-radius:18px;transform:none}
+.pv-stage .pv-msg{position:absolute;inset:auto 0 12px;text-align:center;font-size:12px;color:var(--ink-3)}
+.grp{background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.grp>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:10px;font-weight:600}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:rotate(45deg);margin-left:auto;transition:transform .2s}
+.grp[open]>summary::after{transform:rotate(-135deg)}
+.grp .gbody{padding:4px 16px 16px;border-top:1px solid var(--line-2)}
+.grp .gbody .field:first-child{margin-top:14px}
+.fhead{display:flex;align-items:center;gap:8px;margin-bottom:6px}.fhead label{margin:0;flex:1}
+.chg{font-size:11px;font-weight:700;color:var(--warn);background:var(--warnbg);border-radius:6px;padding:2px 6px}
+.linkish{background:none;border:0;padding:0;color:var(--plum);cursor:pointer;font-size:12px;font-weight:600}
+.saveState{font-size:12px;color:var(--ink-3)}
+/* list editor */
+.li{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:#FEFDFE}
+.li>summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
+.li>summary::-webkit-details-marker{display:none}
+.li>summary .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li .lbody{padding:0 12px 12px}
+.imgpick{display:flex;gap:12px;align-items:center}
+.imgpick .th{width:84px;height:64px;border-radius:10px;object-fit:cover;background:var(--line-2);border:1px solid var(--line);flex:none}
+.imgslots{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.slot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.slot img{width:100%;height:120px;object-fit:cover;display:block;background:var(--line-2)}
+.slot .sb{padding:10px;display:grid;gap:6px}
+/* rich text */
+.rte{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.rte-bar{display:flex;flex-wrap:wrap;gap:2px;padding:6px;border-bottom:1px solid var(--line);background:#FCFAFD;position:sticky;top:0}
+.rte-bar button{height:30px;min-width:32px;padding:0 8px;border:0;background:none;border-radius:8px;cursor:pointer;font-weight:600;font-size:12.5px;color:var(--ink-2)}
+.rte-bar button:hover{background:var(--lilac);color:var(--plum)}.rte-bar .sep{width:1px;background:var(--line);margin:4px 4px}
+.rte-body{min-height:340px;max-height:70vh;overflow:auto;padding:16px 18px;font-size:15px;line-height:1.65}
+.rte-body:focus{outline:none}
+.rte-body h2{font:400 24px/1.25 "DM Serif Display",serif;margin:18px 0 8px}.rte-body h3{font-size:18px;margin:16px 0 6px}
+.rte-body img{max-width:100%;height:auto;border-radius:10px}.rte-body blockquote{border-left:3px solid var(--rose);margin:12px 0;padding:4px 14px;color:var(--ink-2)}
+.rte-src{width:100%;min-height:340px;border:0;border-radius:0;font:12.5px/1.5 ui-monospace,Menlo,monospace}
+/* seo */
+.serp{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;font-family:Arial,sans-serif}
+.serp .u{font-size:12px;color:#202124}.serp .tt{color:#1a0dab;font-size:19px;line-height:1.3;margin:3px 0}.serp .dd{color:#4d5156;font-size:13.5px;line-height:1.5}
+.og{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;max-width:420px}
+.og img{width:100%;aspect-ratio:1.91/1;object-fit:cover;display:block;background:var(--line-2)}
+.og .ob{padding:10px 12px;background:#F2F3F5}.og .ob .d{font-size:11px;color:#65676B;text-transform:uppercase}.og .ob b{display:block;font-size:14px;margin:2px 0}.og .ob span{font-size:12.5px;color:#65676B}
+.meter{height:5px;border-radius:3px;background:var(--line-2);overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;border-radius:3px}
+.cnt{font-size:11.5px;font-weight:600}
+/* media */
+.drop{border:2px dashed #D9C8E4;border-radius:var(--r);padding:26px;text-align:center;background:#fff;cursor:pointer}
+.drop.over{background:var(--lilac);border-color:var(--plum)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+.mitem{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;text-align:left;padding:0;cursor:pointer}
+.mitem .mt{height:110px;background:var(--line-2) center/cover no-repeat;display:grid;place-items:center;font-weight:700;color:var(--ink-3);font-size:12px}
+.mitem .mb{padding:8px 10px;font-size:12px;word-break:break-all}
+.mitem.sel{outline:3px solid var(--plum)}
+/* modal & toast */
+dialog{border:0;border-radius:20px;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 40px);box-shadow:0 30px 80px rgba(30,11,42,.35);color:var(--ink)}
+dialog::backdrop{background:rgba(30,11,42,.45)}
+.mhead{display:flex;align-items:center;gap:10px;padding:18px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}.mhead h2{flex:1}
+.mbody{padding:20px 22px;overflow:auto;max-height:calc(100vh - 200px)}
+.mfoot{display:flex;gap:10px;justify-content:flex-end;padding:14px 22px;border-top:1px solid var(--line);background:#FCFAFD;flex-wrap:wrap;position:sticky;bottom:0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:100;max-width:calc(100vw - 32px)}
+#toast.on{opacity:1;transform:translateX(-50%)}#toast.err{background:var(--bad)}
+.rev{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line-2)}
+.rev:last-child{border:0}.rev input{width:18px;height:18px;margin-top:2px}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.diff div{font-size:12.5px;border-radius:8px;padding:8px 10px;max-height:120px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.diff .b{background:#FBEFEF;color:#7a2b2b}.diff .a{background:#ECF8F1;color:#1d5d3e}
+.diff img{max-width:100%;max-height:80px;border-radius:6px}
+.empty{text-align:center;color:var(--ink-2);padding:40px}
+.note{background:var(--lilac);color:var(--plum);border-radius:12px;padding:12px 14px;font-size:13px}
+.note.warn{background:var(--warnbg);color:#6d4207}
+.switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:500}
+.switch input{appearance:none;width:40px;height:23px;border-radius:12px;background:#D7CCDD;position:relative;cursor:pointer;padding:0;border:0;flex:none}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s}
+.switch input:checked{background:var(--plum)}.switch input:checked::after{left:20px}
+/* requests (kept from v017) */
+.list{display:grid;gap:12px}
+.item{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:16px;align-items:start}
+.item .who b{font-size:16px}.acts{display:flex;flex-direction:column;gap:8px;min-width:170px}
+.st-new{background:#FCE7F0;color:#B8235C}.st-contacted{background:#FFF1DB;color:#A0620B}.st-confirmed,.st-booked{background:#E2F6EC;color:#1A7F50}.st-completed,.st-closed{background:#EEE;color:#555}.st-cancelled{background:#F3E3E3;color:#8A2B2B}
+details.pn{margin-top:8px}details.pn summary{cursor:pointer;color:var(--plum);font-weight:600;font-size:13px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.tools input{max-width:320px}.tools select{max-width:200px}
+@media (max-width:1100px){.ed{grid-template-columns:1fr}.ed-pv{position:relative;top:0;height:70vh}}
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}.side{display:none}
+  .mnav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}
+  .mnav .nav{width:auto;white-space:nowrap;padding:8px 12px}
+  .top{padding:12px 16px}.view{padding:16px 16px 60px}.grid2{grid-template-columns:1fr}
+  .item{grid-template-columns:1fr}.acts{flex-direction:row;flex-wrap:wrap}
+  .tbl .hide-m{display:none}
+}
+
+/* ================= v019 design layer ================= */
+:root{--bg:#F6F2F9;--line:#ECE3F2;--shadow:0 1px 2px rgba(30,11,42,.04),0 12px 32px -18px rgba(92,23,119,.22);--shadow-lg:0 2px 4px rgba(30,11,42,.04),0 24px 60px -24px rgba(92,23,119,.35);--r:18px;--side:262px}
+body{background:radial-gradient(1200px 500px at 100% -10%,#F3E6F7 0%,transparent 60%),var(--bg);background-attachment:fixed}
+.card,.tbl,.grp,.pcard,.slot,.ed-pv,.li{box-shadow:var(--shadow);border-color:var(--line)}
+.card{border-radius:var(--r)}.tbl{border-radius:var(--r)}
+.btn{transition:transform .12s,box-shadow .2s,border-color .15s,background .15s}
+.btn-primary{box-shadow:0 8px 20px -10px rgba(161,44,132,.65)}.btn-primary:hover{transform:translateY(-1px)}
+.btn-primary:disabled{background:#E6DDEB;color:#9A8AA5;box-shadow:none;transform:none}
+.btn-block{width:100%;height:46px;font-size:15px}
+input,select,textarea{border-radius:12px;background:#FDFCFE}
+input:focus,select:focus,textarea:focus{background:#fff;box-shadow:0 0 0 4px rgba(201,166,221,.28)}
+/* sidebar */
+.side{background:linear-gradient(185deg,#2A0A3A 0%,#3A0F4E 55%,#5A1466 100%);border-right:0;padding:22px 14px 18px;color:#fff}
+.side .brand{display:flex;align-items:center;gap:10px;margin:0 8px 22px}
+.side .logo{height:30px;margin:0;filter:brightness(0) invert(1)}
+.side .brand span{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:4px 8px;border-radius:999px;color:#F7D4E5}
+.navsec{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.42);padding:16px 12px 6px;font-weight:700}
+.side .nav{color:rgba(255,255,255,.74);border-radius:12px;padding:10px 12px;position:relative}
+.side .nav:hover{background:rgba(255,255,255,.08);color:#fff}
+.side .nav[aria-current="page"]{background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,.07));color:#fff;font-weight:600}
+.side .nav[aria-current="page"]::before{content:"";position:absolute;left:-14px;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;background:#FF6FA3}
+.side .nav .badge{background:#FF6FA3}
+.sitelink{display:flex;justify-content:space-between;margin:14px 4px 0;padding:11px 14px;border-radius:12px;border:1px dashed rgba(255,255,255,.22);color:rgba(255,255,255,.8);text-decoration:none;font-size:13px;font-weight:600}
+.sitelink:hover{background:rgba(255,255,255,.06);color:#fff}
+.side .me{border-top:1px solid rgba(255,255,255,.12);padding:16px 6px 0;gap:12px}
+.me .who{display:flex;gap:10px;align-items:center;min-width:0}.me .who div{min-width:0}
+.me .who b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
+.me .who span{font-size:11.5px;color:#F7D4E5}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:linear-gradient(135deg,#FF8DB8,#C04BA8);color:#fff;flex:none;text-transform:uppercase}
+.avatar.sm{width:32px;height:32px;font-size:12.5px}
+.side .me .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff;flex:1}
+.side .me .btn:hover{background:rgba(255,255,255,.14)}
+.mnav .nav{color:var(--ink-2)}.mnav .nav[aria-current="page"]{background:var(--lilac);color:var(--plum)}
+/* header */
+.top{padding:22px 32px 18px;background:rgba(246,242,249,.82);border-bottom:1px solid rgba(236,227,242,.9)}
+.top .ttl{flex:1;min-width:220px}.top h1{font-size:30px;letter-spacing:-.01em}
+.top .sub{margin:4px 0 0;color:var(--ink-2);font-size:13.5px}
+.pub .status{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;background:var(--okbg);color:var(--ok)}
+.pub .status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px rgba(26,127,80,.15)}
+.pub .status.wait{background:var(--warnbg);color:var(--warn)}.pub .status.wait::before{box-shadow:0 0 0 4px rgba(160,98,11,.15);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(160,98,11,0)}}
+.view{padding:28px 32px 64px;max-width:1500px}
+/* auth */
+.auth{display:grid;grid-template-columns:minmax(380px,1.05fr) 1fr;min-height:100vh}
+.auth-art{position:relative;overflow:hidden;background:linear-gradient(160deg,#2A0A3A,#5C1777 55%,#C23C83);color:#fff;display:flex;align-items:flex-end;padding:48px}
+.auth-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 22%}
+.auth-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,10,58,.25) 0%,rgba(42,10,58,.35) 35%,rgba(58,15,78,.92) 72%,#3A0F4E 100%),linear-gradient(90deg,rgba(42,10,58,.55),transparent 70%)}
+.auth-copy{position:relative;z-index:1;max-width:420px;position:static}.auth-copy>*:not(.auth-logo){position:relative;z-index:1}
+.auth-logo{height:34px;filter:brightness(0) invert(1);position:absolute;top:44px;left:48px;z-index:1}
+.auth-copy h2{font:400 44px/1.08 "DM Serif Display",Georgia,serif;margin:0 0 14px}
+.auth-copy p{color:rgba(255,255,255,.82);font-size:16px;margin:0 0 22px}
+.auth-copy ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.auth-copy li{display:flex;gap:10px;align-items:center;font-size:14px;color:rgba(255,255,255,.9)}
+.auth-copy li::before{content:"✓";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.16);font-size:12px;flex:none}
+.auth-main{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 24px}
+.auth .login{width:100%;max-width:400px;margin:0;padding:0;background:none;border:0}
+.auth .login h1{font-size:40px;margin:2px 0 8px}.auth .login>p{margin:0 0 26px}
+.eyebrow{font-size:12px!important;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rose)!important;margin:0!important}
+.auth-mlogo{display:none;height:36px;margin-bottom:24px}
+.auth-foot{margin-top:28px;font-size:12.5px;color:var(--ink-3);text-align:center}
+.auth .field input{height:46px}
+/* overview */
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:30px 32px;color:#fff;background:linear-gradient(120deg,#3A0F4E 0%,#6B1A80 45%,#D2407F 100%);box-shadow:var(--shadow-lg);display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.hero::after{content:"";position:absolute;right:-80px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%)}
+.hero h2{font:400 34px/1.1 "DM Serif Display",Georgia,serif;margin:0 0 8px}.hero p{margin:0;color:rgba(255,255,255,.85);font-size:15px}
+.hero .row{position:relative;z-index:1}.hero .btn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);color:#fff}.hero .btn:hover{background:rgba(255,255,255,.22)}
+.hero .btn.solid{background:#fff;color:var(--plum);border-color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);display:grid;gap:4px;text-align:left;cursor:pointer;transition:transform .15s}
+.kpi:hover{transform:translateY(-2px)}
+.kpi .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.kpi .v{font:400 38px/1.05 "DM Serif Display",Georgia,serif;color:var(--ink)}.kpi .d{font-size:12.5px;color:var(--ink-2)}
+.kpi .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--lilac);color:var(--plum);margin-bottom:6px}
+.kpi.hot .ic{background:#FDE3EE;color:var(--rose)}
+.ov{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.panel>header{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line-2)}.panel>header h3{flex:1;font-size:15px}
+.prow{display:flex;gap:12px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line-2)}.prow:last-child{border-bottom:0}
+.prow .m{flex:1;min-width:0}.prow .m b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prow .m span{font-size:12.5px;color:var(--ink-3)}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.qa{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);cursor:pointer;text-align:left;transition:transform .15s,border-color .15s}
+.qa:hover{transform:translateY(-2px);border-color:#D9C6E6}
+.qa .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#F6E8FB,#FDE6EF);color:var(--plum);flex:none}
+.qa b{display:block;font-size:14px}.qa span{font-size:12.5px;color:var(--ink-3)}
+/* page cards with thumbnails */
+.cards{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.pcard{border-radius:var(--r);padding:20px 22px;gap:8px;align-content:start}.pcard h3{display:flex;align-items:center;gap:6px}.pcard.thumb{padding:0;overflow:hidden;gap:0}
+.pcard .pth{height:132px;background:#EFE5F4 center 32%/cover no-repeat;position:relative}
+.pcard .pth::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(42,10,58,.35))}
+.pcard .pth .pill{position:absolute;left:12px;bottom:12px;z-index:1;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.pcard .pb{padding:14px 16px 16px;display:grid;gap:4px}
+.pcard.new{display:grid;place-items:center;align-content:center;min-height:226px;border:2px dashed #DCCBE7;background:rgba(255,255,255,.6);box-shadow:none;text-align:center;padding:20px}
+.pcard.new .plus{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:24px;margin:0 auto 10px}
+/* media drop zone */
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;padding:34px 20px;border-radius:var(--r);border:2px dashed #D9C6E6;background:linear-gradient(180deg,#fff,#FBF7FD);transition:.15s}
+.drop:hover{border-color:var(--plum);background:#FBF5FE}
+.drop .dic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--grad);color:#fff;margin-bottom:6px;box-shadow:0 10px 24px -12px rgba(161,44,132,.8)}
+.drop b{font-size:15px}
+.mgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.mitem{border-radius:16px;box-shadow:var(--shadow);border-color:var(--line);transition:transform .15s}.mitem:hover{transform:translateY(-2px)}
+.mitem .mt{height:130px}
+/* empty states */
+.empty{padding:48px 24px}
+.empty::before{content:"";display:block;width:60px;height:60px;margin:0 auto 14px;border-radius:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235C1777' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1'/%3E%3C/svg%3E") center/26px no-repeat,linear-gradient(135deg,#F6E8FB,#FDE6EF)}
+/* requests */
+.item{border-left:4px solid #E6DDEB}.item.s-new{border-left-color:var(--rose)}.item.s-contacted{border-left-color:#E5A24A}.item.s-confirmed,.item.s-booked{border-left-color:#2FA56F}
+.tabs .tab{height:36px;padding:0 16px;background:#fff;box-shadow:var(--shadow)}.tabs .tab[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tbl td .person{display:flex;gap:10px;align-items:center}
+/* v020: compact sidebar so the account card fits on laptop screens; settings layout */
+.side{padding:18px 12px 14px;gap:2px}.side .brand{margin:0 8px 12px}.navsec{padding:12px 12px 4px}.side .nav{padding:8px 12px}
+.side .nav[aria-current="page"]::before{left:-12px;top:7px;bottom:7px}
+.sitelink{margin:10px 4px 0;padding:9px 12px}.side .me{padding:12px 6px 0;gap:10px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.scol{display:grid;gap:18px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.fgrid .field:nth-last-child(1){grid-column:1/-1}
+@media (max-width:1180px){.sgrid,.fgrid{grid-template-columns:1fr}}
+@media (max-width:1180px){.kpis{grid-template-columns:repeat(2,1fr)}.ov{grid-template-columns:1fr}.actions{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.auth{grid-template-columns:1fr}.auth-art{display:none}.auth-mlogo{display:block}}
+@media (max-width:860px){.top{padding:14px 16px}.top h1{font-size:24px}.view{padding:18px 16px 60px}.hero{grid-template-columns:1fr;padding:24px}.hero h2{font-size:28px}.actions{grid-template-columns:1fr}.kpis{gap:10px}.kpi .v{font-size:30px}}
+</style>
+</head>
+<body>
+
+<div class="auth" id="authWrap" hidden>
+<aside class="auth-art" aria-hidden="true">
+  <img class="auth-photo" src="/img/aboutPortrait.webp" alt="">
+  <div class="auth-copy"><img src="/img/logo.svg" alt="" class="auth-logo"><h2>Your clinic, your website.</h2><p>Patient requests, pages, blog and SEO for Avanya Healthcare, all in one place.</p>
+  <ul><li>Every change is previewed before it goes live</li><li>One-click restore for anything published</li><li>Separate logins and roles for your team</li></ul></div>
+</aside>
+<div class="auth-main">
+<section id="loginView" class="login" hidden>
+  <img src="/img/logo.svg" alt="Avanya Healthcare" class="auth-mlogo">
+  <p class="eyebrow">Avanya admin</p>
+  <h1>Welcome back</h1>
+  <p>Sign in with the email and password your admin gave you.</p>
+  <form id="loginForm">
+    <div class="field"><label class="lbl" for="email">Email</label><input type="email" id="email" required autocomplete="username"></div>
+    <div class="field"><label class="lbl" for="password">Password</label><input type="password" id="password" required autocomplete="current-password"></div>
+    <button class="btn btn-primary btn-block" type="submit" id="loginBtn">Sign in</button>
+    <button class="btn btn-ghost btn-block" type="button" id="forgotBtn" style="color:var(--plum);margin-top:6px">Forgot password?</button>
+  </form>
+  <p class="muted" id="loginMsg" role="status"></p>
+</section>
+
+<section id="resetView" class="login" hidden>
+  <p class="eyebrow">Account</p>
+  <h1>Set a new password</h1>
+  <p>At least 10 characters, mixing letters and numbers. A symbol makes it stronger.</p>
+  <form id="resetForm">
+    <div class="field"><input type="password" id="newPass" required minlength="10" autocomplete="new-password" placeholder="New password"></div>
+    <div class="field"><input type="password" id="newPass2" required minlength="10" autocomplete="new-password" placeholder="Repeat new password"></div>
+    <div class="row"><button class="btn btn-primary" type="submit">Save password</button><button class="btn" type="button" id="resetCancel">Cancel</button></div>
+  </form>
+  <p class="muted" id="resetMsg" role="status"></p>
+</section>
+<p class="auth-foot">Need access? Ask the clinic admin to add you under Team &amp; logins.</p>
+</div>
+</div>
+
+<div class="shell" id="shell" hidden>
+  <aside class="side" aria-label="Admin sections">
+    <div class="brand"><img class="logo" src="/img/logo.svg" alt="Avanya Healthcare"><span>Admin</span></div>
+    <nav id="nav" style="display:grid;gap:2px"></nav>
+    <a class="sitelink" href="/" target="_blank" rel="noopener"><span>View live website</span><span aria-hidden="true">↗</span></a>
+    <div class="me" id="me"></div>
+  </aside>
+  <div class="main">
+    <nav class="mnav" id="mnav" aria-label="Admin sections"></nav>
+    <header class="top">
+      <div class="ttl"><h1 id="viewTitle">Dashboard</h1><p class="sub" id="viewSub"></p></div>
+      <div class="pub" id="pubBar" hidden><span class="status" id="pendingCount"></span><button class="btn" id="previewSiteBtn" type="button">Preview site</button><button class="btn btn-primary" id="reviewBtn" type="button">Review &amp; publish</button></div>
+    </header>
+    <section class="view" id="view"></section>
+  </div>
+</div>
+
+<dialog id="modal"><div class="mhead"><h2 id="mTitle"></h2><button class="btn icon-btn btn-ghost" id="mClose" type="button" aria-label="Close">✕</button></div><div class="mbody" id="mBody"></div><div class="mfoot" id="mFoot"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script>
+"use strict";
+/* ============================================================ helpers */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const same=(a,b)=>JSON.stringify(a??null)===JSON.stringify(b??null);
+const clone=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v));
+const debounce=(fn,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms);};};
+const fmtDate=d=>d?new Date(d).toLocaleString("en-IN",{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"}):"";
+const ago=d=>{if(!d)return"";const s=(Date.now()-new Date(d))/1000;if(s<60)return"just now";if(s<3600)return Math.round(s/60)+" min ago";if(s<86400)return Math.round(s/3600)+" h ago";return fmtDate(d);};
+const slugify=s=>String(s||"").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,80);
+const SITE="https://avanyahealthcare.com";
+function toast(msg,err){const t=$("#toast");t.textContent=msg;t.className="on"+(err?" err":"");clearTimeout(toast.t);toast.t=setTimeout(()=>t.className="",err?6000:2600);}
+function fail(e){console.error(e);const m=(e&&(e.message||e.error_description))||String(e);toast(/permission denied|row-level security/i.test(m)?"Your role doesn’t allow this change.":/duplicate key/i.test(m)?"That web address is already used by another page.":m,true);}
+
+/* modal */
+const modal=$("#modal");
+function openModal({title,body,actions=[],wide}){
+  $("#mTitle").textContent=title;const b=$("#mBody");b.innerHTML="";if(typeof body==="string")b.innerHTML=body;else if(body)b.append(body);
+  const f=$("#mFoot");f.innerHTML="";f.hidden=!actions.length;
+  actions.forEach(a=>{const x=document.createElement("button");x.type="button";x.className="btn "+(a.cls||"");x.textContent=a.label;x.onclick=()=>a.onClick&&a.onClick(x);f.append(x);});
+  modal.style.width=wide?"min(1100px,calc(100vw - 24px))":"";if(!modal.open)modal.showModal();return b;}
+const closeModal=()=>{if(modal.open)modal.close();};
+$("#mClose").onclick=closeModal;modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
+/* a "close" event from an earlier dialog can arrive after a new one opened: only react if the dialog is really closed */
+function watchClose(fn){const h=()=>{if(!modal.open)fn();};modal.addEventListener("close",h);return()=>modal.removeEventListener("close",h);}
+function confirmBox(title,msg,ok="Confirm",danger){return new Promise(res=>{let done=false,un=()=>{};const fin=v=>{if(done)return;done=true;un();closeModal();res(v);};
+  openModal({title,body:`<p style="margin:0">${msg}</p>`,actions:[{label:"Cancel",onClick:()=>fin(false)},{label:ok,cls:danger?"btn-dark":"btn-primary",onClick:()=>fin(true)}]});
+  un=watchClose(()=>fin(false));});}
+function ask(title,fieldsHtml,okLabel="Save",validate){return new Promise(res=>{let done=false,un=()=>{};const form=document.createElement("form");form.innerHTML=fieldsHtml+'<button type="submit" hidden></button>';
+  const fin=v=>{if(done)return;done=true;un();closeModal();res(v);};
+  const submit=()=>{const data=Object.fromEntries(new FormData(form));$$("input[type=checkbox]",form).forEach(c=>data[c.name]=c.checked);const err=validate&&validate(data);if(err){toast(err,true);return;}fin(data);};
+  form.onsubmit=e=>{e.preventDefault();submit();};
+  openModal({title,body:form,actions:[{label:"Cancel",onClick:()=>fin(null)},{label:okLabel,cls:"btn-primary",onClick:submit}]});
+  un=watchClose(()=>fin(null));setTimeout(()=>{const i=$("input,textarea,select",form);i&&i.focus();},50);});}
+
+/* ============================================================ state */
+const ROLE_INFO={admin:["Admin","Everything: content, SEO, settings, team logins and patient requests."],editor:["Content editor","Edits and publishes pages, blog posts, images and SEO. No patient data, no team logins."],seo:["SEO specialist","Edits and publishes SEO titles, descriptions, social previews, schema, redirects and tracking codes."],staff:["Front desk","Sees and updates patient requests only."]};
+const NAV=[
+  ["home","Overview",["admin","editor","seo"],'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',"","Your clinic and website at a glance."],
+  ["requests","Patient requests",["admin","staff"],'<path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/>',"Clinic","New appointments, callbacks and messages from the website."],
+  ["pages","Website pages",["admin","editor"],'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',"Website","Edit text, photos and lists on every page, with a live preview."],
+  ["posts","Blog & new pages",["admin","editor"],'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',"Website","Write blog posts and create new pages."],
+  ["seo","SEO",["admin","editor","seo"],'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',"Website","How each page appears on Google and when shared."],
+  ["media","Media library",["admin","editor","seo"],'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/>',"Website","Photos, videos and PDFs used across the site."],
+  ["settings","Site settings",["admin"],'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.7-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 9.7 3.1V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1.3z"/>',"Admin","Contact details and switches used across the whole site."],
+  ["team","Team & logins",["admin"],'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',"Admin","Who can sign in, and what each person can do."],
+  ["activity","History",["admin","editor","seo"],'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',"Admin","Everything that was published, by whom, with restore."],
+];
+const S={sb:null,session:null,role:null,schema:null,fields:{},seo:{},settings:{},pages:[],redirects:[],view:null,media:null};
+const can=(...roles)=>roles.includes(S.role);
+const canPublish=(entity,key)=>entity==="seo"?can("admin","editor","seo"):entity==="setting"?(can("admin")||(can("editor","seo")&&SEO_SETTINGS.includes(key))):can("admin","editor");
+const SEO_SETTINGS=["ga4_id","gsc_verification","bing_verification","default_og_image","site_title_suffix","org_description"];
+
+/* lists shown on the site, and how to edit them */
+const COLL={
+  REVIEWS:{label:"Patient reviews",page:"home",add:true,cols:[[0,"Name","text"],[1,"Who they are (e.g. Mother of a patient)","text"],[2,"Review","textarea"]],blank:()=>["","",""]},
+  FAQ_HOME:{label:"Questions and answers",page:"home",add:true,cols:[[0,"Question","text"],[1,"Answer","textarea"]],blank:()=>["",""]},
+  MQ:{label:"Scrolling highlights strip",page:"home",add:true,scalar:true,cols:[[null,"Text","text"]],blank:()=>""},
+  DRAGSET:{label:"Clinic photo strip",page:"home",add:true,cols:[[0,"Photo","image"],[1,"Caption","text"]],blank:()=>["",""]},
+  CF:{label:"“What brings you to us?” panel",page:"home",fixed:true,cols:[["name","Name","text"],["tag","Short tag","text"],["line","Description","textarea"],["signs","Common signs (one per line)","lines"],["help","How we help (one per line)","lines"]]},
+  CONDITIONS:{label:"Conditions list",page:"conditions",fixed:true,cols:[[0,"Condition","text"],[2,"Description","textarea"]]},
+  SERVICES:{label:"Services",page:"services",fixed:true,cols:[[1,"Service","text"],[2,"Description","textarea"]]},
+  FAQ_SERVICES:{label:"Questions and answers",page:"services",add:true,cols:[[0,"Question","text"],[1,"Answer","textarea"]],blank:()=>["",""]},
+  VIDEOS:{label:"Videos",page:"videos",add:true,cols:[[1,"Title","text"],[2,"Description","textarea"],[3,"Category","select",[["diabetes","Diabetes"],["food","Food and diet"],["lifestyle","Lifestyle"],["children","Children"]]],[4,"Language","text"],[5,"Duration (e.g. 1:05)","text"],[6,"Video file (MP4)","video"],[7,"Thumbnail image","image"]],blank:()=>["video-"+Date.now().toString(36),"","","diabetes","English","1:00","",""]},
+  GALLERY:{label:"Gallery photos",page:"gallery",add:true,cols:[[0,"Photo","image"],[1,"Caption","text"],[2,"Category","select",[["clinic","Clinic"],["doctor","Doctor"],["team","Team"]]]],blank:()=>["","","clinic"]},
+};
+const SETTING_INFO={
+  phone:["Phone / WhatsApp number","10-digit mobile number, no spaces or +91.","text"],email:["Email address","Shown on the contact page and footer.","text"],
+  address:["Full address","Used on the contact page, map link and Google listing details.","text"],address_short:["Short address","Shown in the footer and small spaces.","text"],
+  topbar_note:["Top bar message","The small line at the very top of every page.","text"],instagram:["Instagram link","Full link starting with https://","text"],facebook:["Facebook link","Full link starting with https://","text"],
+  in_clinic:["In-clinic appointments","Turn on when the clinic starts taking in-person visits. Booking forms and wording switch automatically.","bool"],
+  blog_title:["Blog page heading","Defaults to “Health blog”.","text"],blog_intro:["Blog page intro","One or two sentences under the heading.","textarea"],
+  ga4_id:["Google Analytics 4 ID","Looks like G-XXXXXXXXXX. Analytics turns on as soon as this is published.","text"],
+  gsc_verification:["Google Search Console verification","Paste only the content value of the HTML tag Google gives you.","text"],
+  bing_verification:["Bing Webmaster verification","Paste only the content value of the msvalidate.01 tag.","text"],
+  default_og_image:["Default social share image","Shown when a page is shared on WhatsApp, Facebook or LinkedIn and has no image of its own. Best size 1200 × 630.","image"],
+  site_title_suffix:["Title suffix","Added after blog and new page titles, e.g. “Avanya Healthcare”.","text"],
+  org_description:["Clinic description for search engines","Optional short description of the clinic.","textarea"],
+  head_code:["Extra code in the page head","For trusted tracking snippets only (e.g. Meta Pixel). Wrong code here can break the site.","code"],
+};
+
+/* ============================================================ data */
+const fkey=(p,k)=>p+"|"+k;
+const value=(row,def)=>row?(row.draft!==null&&row.draft!==undefined?row.draft:(row.published!==null&&row.published!==undefined?row.published:def)):def;
+const livev=(row,def)=>row&&row.published!==null&&row.published!==undefined?row.published:def;
+const isPending=row=>!!row&&row.draft!==null&&row.draft!==undefined&&!same(row.draft,row.published);
+const fieldDef=k=>S.schema.fields.find(f=>fkey(f.page,f.key)===k);
+const defaultFor=(page,key)=>page==="collections"?S.schema.collections[key]:page==="images"?S.schema.imageDefaults[key]:(fieldDef(fkey(page,key))||{}).default;
+const imgSrc=v=>!v?"":(S.schema.imageDefaults[v]||(S.fields[fkey("images",v)]&&value(S.fields[fkey("images",v)]))||v);
+const who=()=>S.session&&S.session.user.email;
+
+async function loadCms(){
+  const q=(t,sel)=>S.sb.from(t).select(sel).limit(5000);
+  const [f,s,st,p,r]=await Promise.all([q("cms_fields","*"),q("cms_seo","*"),q("cms_settings","*"),S.sb.from("cms_pages").select("*").order("updated_at",{ascending:false}),q("cms_redirects","*").order("created_at",{ascending:false})]);
+  for(const x of [f,s,st,p,r])if(x.error)throw x.error;
+  S.fields=Object.fromEntries(f.data.map(x=>[fkey(x.page,x.key),x]));S.seo=Object.fromEntries(s.data.map(x=>[x.route,x]));
+  S.settings=Object.fromEntries(st.data.map(x=>[x.key,x]));S.pages=p.data;S.redirects=r.data;refreshPending();}
+
+const stamp=()=>({updated_at:new Date().toISOString(),updated_by:who()});
+async function saveField(page,key,draft){const row={page,key,draft,...stamp()};const {error}=await S.sb.from("cms_fields").upsert(row,{onConflict:"page,key"});if(error)throw error;S.fields[fkey(page,key)]={...(S.fields[fkey(page,key)]||{published:null}),...row};refreshPending();}
+async function saveSeo(route,draft){const row={route,draft,...stamp()};const {error}=await S.sb.from("cms_seo").upsert(row,{onConflict:"route"});if(error)throw error;S.seo[route]={...(S.seo[route]||{published:null}),...row};refreshPending();}
+async function saveSetting(key,draft){const row={key,draft,...stamp()};const {error}=await S.sb.from("cms_settings").upsert(row,{onConflict:"key"});if(error)throw error;S.settings[key]={...(S.settings[key]||{published:null}),...row};refreshPending();}
+async function publish(items){if(!items.length)return 0;const {data,error}=await S.sb.rpc("cms_publish",{items});if(error)throw error;await loadCms();return data;}
+
+/* everything with unpublished changes that this user may publish */
+function pendingItems(){const out=[];const pageName=id=>(S.schema.pages.find(p=>p.id===id)||{}).name||id;
+  for(const [k,r] of Object.entries(S.fields)){if(!isPending(r)||!canPublish("field",k))continue;
+    let label,where,kind="text";
+    if(r.page==="collections"){label=(COLL[r.key]||{}).label||r.key;where=pageName((COLL[r.key]||{}).page);kind="list";}
+    else if(r.page==="images"){const sl=S.schema.images.find(i=>i.key===r.key)||{};label="Photo: "+(sl.label||r.key);where=pageName(sl.page);kind="image";}
+    else{const d=fieldDef(k)||{};label=d.label||r.key;where=pageName(r.page)+(d.group?" · "+d.group:"");}
+    out.push({entity:"field",key:k,label,where,kind,before:livev(r,defaultFor(r.page,r.key)),after:r.draft,by:r.updated_by,at:r.updated_at,route:(S.schema.pages.find(p=>p.id===(r.page==="collections"?(COLL[r.key]||{}).page:r.page))||{}).route});}
+  for(const [route,r] of Object.entries(S.seo)){if(!isPending(r)||!canPublish("seo",route))continue;out.push({entity:"seo",key:route,label:"SEO for "+route,where:"SEO",kind:"seo",before:r.published,after:r.draft,by:r.updated_by,at:r.updated_at,route});}
+  for(const [k,r] of Object.entries(S.settings)){if(!isPending(r)||!canPublish("setting",k))continue;out.push({entity:"setting",key:k,label:(SETTING_INFO[k]||[k])[0],where:"Site settings",kind:SETTING_INFO[k]&&SETTING_INFO[k][2]==="image"?"image":"text",before:livev(r,S.schema.settings[k]),after:r.draft,by:r.updated_by,at:r.updated_at,route:"/"});}
+  if(canPublish("page"))for(const p of S.pages){if(p.status==="archived")continue;if(p.status==="published"&&same(p.draft,p.published))continue;if(!p.draft)continue;
+    out.push({entity:"page",key:p.id,label:(p.type==="post"?"Blog post: ":"Page: ")+(p.draft.title||p.slug),where:p.status==="published"?"Update to a live "+(p.type==="post"?"post":"page"):"New, not live yet",kind:"page",before:p.published&&p.published.title,after:p.draft.title,by:p.updated_by,at:p.updated_at,route:routeOf(p),isNew:p.status!=="published"});}
+  return out.sort((a,b)=>new Date(b.at||0)-new Date(a.at||0));}
+const routeOf=p=>p.type==="post"?"/blog/"+p.slug:"/"+p.slug;
+function refreshPending(){const n=pendingItems().length;const show=can("admin","editor","seo");$("#pubBar").hidden=!show;
+  const pc=$("#pendingCount");pc.textContent=n?`${n} change${n>1?"s":""} waiting to publish`:"Everything is live";pc.classList.toggle("wait",!!n);$("#reviewBtn").hidden=!n;
+  $$(".nav[data-v]").forEach(b=>{const x=b.querySelector(".badge");if(x)x.remove();});}
+
+/* ============================================================ preview */
+const previewUrl=route=>`${route||"/"}${(route||"/").includes("?")?"&":"?"}preview=${encodeURIComponent(S.session.access_token)}`;
+function previewPane(route,label){const el=document.createElement("div");el.className="ed-pv";
+  el.innerHTML=`<div class="pv-bar"><b style="font-size:13px">Preview</b><span class="url">${esc(SITE+route)}</span>
+  <button class="btn btn-sm" data-dev="desktop" aria-pressed="true" title="Desktop">Desktop</button><button class="btn btn-sm" data-dev="tablet" title="Tablet">Tablet</button><button class="btn btn-sm" data-dev="phone" title="Phone">Phone</button>
+  <button class="btn btn-sm" data-act="reload" title="Refresh preview">↻</button><button class="btn btn-sm" data-act="open" title="Open preview in a new tab">↗</button></div>
+  <div class="pv-stage"><iframe title="Preview of ${esc(label||route)}" loading="eager"></iframe></div>`;
+  const stage=$(".pv-stage",el),fr=$("iframe",el);let dev="desktop";el.route=route;
+  const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w)return;
+    if(dev==="desktop"){const W=1280,s=Math.min(1,w/W);stage.classList.remove("dev");fr.style.width=W+"px";fr.style.height=(h/s)+"px";fr.style.transform=`scale(${s})`;}
+    else{stage.classList.add("dev");const W=dev==="tablet"?820:390;const s=Math.min(1,(w-28)/W);fr.style.width=W+"px";fr.style.height=((h-28)/s)+"px";fr.style.transform=s<1?`scale(${s})`:"none";fr.style.transformOrigin="top center";fr.style.margin=s<1?`14px auto 0`:"14px auto";}};
+  new ResizeObserver(fit).observe(stage);
+  $$("[data-dev]",el).forEach(b=>b.onclick=()=>{dev=b.dataset.dev;$$("[data-dev]",el).forEach(x=>x.setAttribute("aria-pressed",x===b));$$("[data-dev]",el).forEach(x=>x.classList.toggle("btn-dark",x===b));fit();});
+  $("[data-dev=desktop]",el).classList.add("btn-dark");
+  el.reload=()=>{let y=0;try{y=fr.contentWindow.scrollY;}catch(e){}fr.onload=()=>{try{fr.contentWindow.scrollTo(0,y);const st=fr.contentDocument.createElement("style");st.textContent=".cms-hl{outline:3px solid #E53B7A!important;outline-offset:4px;border-radius:6px;transition:outline-color .3s}";fr.contentDocument.head.append(st);}catch(e){}};fr.src=previewUrl(el.route)+"&_="+Date.now();};
+  el.setRoute=r=>{el.route=r;$(".url",el).textContent=SITE+r;el.reload();};
+  el.locate=text=>{try{const d=fr.contentDocument;if(!d||!text)return;const snip=String(text).replace(/\s+/g," ").trim().slice(0,40);if(snip.length<3)return;
+    const act=$(".page.active",d)||d.body;const cand=$$("h1,h2,h3,h4,p,li,span,a,b,figcaption,summary,dt,dd",act).filter(n=>n.offsetParent!==null&&(n.getAttribute("aria-label")||n.textContent).replace(/\s+/g," ").includes(snip));
+    const n=cand.sort((a,b)=>a.textContent.length-b.textContent.length)[0];if(!n)return;$$(".cms-hl",d).forEach(x=>x.classList.remove("cms-hl"));n.classList.add("cms-hl");n.scrollIntoView({block:"center",behavior:"smooth"});}catch(e){}};
+  $("[data-act=reload]",el).onclick=()=>el.reload();$("[data-act=open]",el).onclick=()=>window.open(previewUrl(el.route),"_blank","noopener");
+  setTimeout(()=>{fit();el.reload();},0);return el;}
+const softReload=debounce(()=>{const p=$(".ed-pv");p&&p.reload();},900);
+
+/* ============================================================ review & publish */
+function showVal(v,kind){if(v===null||v===undefined||v==="")return'<i style="opacity:.6">empty</i>';
+  if(kind==="image"||(typeof v==="string"&&/\.(webp|jpe?g|png|gif|svg)(\?|$)/i.test(v)))return`<img src="${esc(imgSrc(v))}" alt="">`;
+  if(kind==="list"&&Array.isArray(v))return esc(v.length+" items");
+  if(typeof v==="object")return esc(Object.entries(v).filter(([,x])=>x!==""&&x!==null&&x!==false).map(([k,x])=>`${k}: ${typeof x==="string"?x.slice(0,120):JSON.stringify(x)}`).join("\n"))||'<i>empty</i>';
+  return esc(String(v).slice(0,600));}
+function listDiff(a,b){if(!Array.isArray(a)||!Array.isArray(b))return"";const A=a.map(x=>JSON.stringify(x)),B=b.map(x=>JSON.stringify(x));
+  const added=B.filter(x=>!A.includes(x)).length,removed=A.filter(x=>!B.includes(x)).length;return ` (${[added&&added+" added or edited",removed&&removed+" removed or replaced"].filter(Boolean).join(", ")||"reordered"})`;}
+function openReview(filter){const items=pendingItems().filter(filter||(()=>true));
+  if(!items.length){toast("Nothing waiting to publish.");return;}
+  const body=document.createElement("div");
+  body.innerHTML=`<p class="muted" style="margin-top:0">Tick what should go live. Unticked changes stay saved as drafts.</p>
+  <div class="row" style="margin-bottom:6px"><label class="switch" style="font-size:13px"><input type="checkbox" id="rvAll" checked> Select all</label></div>`+
+  items.map((it,i)=>`<div class="rev"><input type="checkbox" class="rvc" data-i="${i}" checked aria-label="Publish ${esc(it.label)}"><div>
+    <div class="row"><b>${esc(it.label)}</b><span class="pill">${esc(it.where)}</span>${it.isNew?'<span class="pill p-draft">New</span>':""}</div>
+    <div class="tiny">${esc(it.by||"")} · ${esc(ago(it.at))}${it.route?` · <button type="button" class="linkish" data-pv="${esc(it.route)}">Preview this page</button>`:""}</div>
+    ${it.kind==="page"?"":`<div class="diff"><div class="b"><b>Live now</b><br>${showVal(it.before,it.kind)}</div><div class="a"><b>After publishing${it.kind==="list"?esc(listDiff(it.before,it.after)):""}</b><br>${showVal(it.after,it.kind)}</div></div>`}
+  </div></div>`).join("");
+  $("#rvAll",body).onchange=e=>$$(".rvc",body).forEach(c=>c.checked=e.target.checked);
+  $$("[data-pv]",body).forEach(b=>b.onclick=()=>window.open(previewUrl(b.dataset.pv),"_blank","noopener"));
+  const chosen=()=>$$(".rvc",body).filter(c=>c.checked).map(c=>items[+c.dataset.i]);
+  openModal({title:"Review changes before publishing",body,wide:true,actions:[
+    {label:"Discard selected",cls:"btn-danger",onClick:async()=>{const sel=chosen().filter(x=>x.entity!=="page");if(!sel.length)return toast("Pick changes to discard (pages are discarded from their own editor).",true);
+      if(!await confirmBox("Discard drafts?",`${sel.length} draft change${sel.length>1?"s":""} will be thrown away. The live site stays as it is.`,"Discard",true))return openReview(filter);
+      try{for(const x of sel){if(x.entity==="field"){const [p,...k]=x.key.split("|");await saveField(p,k.join("|"),null);}else if(x.entity==="seo")await saveSeo(x.key,null);else if(x.entity==="setting")await saveSetting(x.key,null);}
+        toast("Drafts discarded.");rerender();}catch(e){fail(e);}}},
+    {label:"Preview whole site",onClick:()=>window.open(previewUrl("/"),"_blank","noopener")},
+    {label:"Publish selected",cls:"btn-primary",onClick:async btn=>{const sel=chosen();if(!sel.length)return toast("Nothing selected.",true);btn.disabled=true;btn.textContent="Publishing…";
+      try{const n=await publish(sel.map(x=>({entity:x.entity,key:x.key})));closeModal();toast(`Published ${n} change${n===1?"":"s"}. The live site updates within a minute.`);rerender();}catch(e){btn.disabled=false;btn.textContent="Publish selected";fail(e);}}},
+  ]});}
+$("#reviewBtn").onclick=()=>openReview();
+$("#previewSiteBtn").onclick=()=>window.open(previewUrl("/"),"_blank","noopener");
+
+/* ============================================================ media library */
+async function listMedia(force){if(S.media&&!force)return S.media;const {data,error}=await S.sb.storage.from("media").list("",{limit:1000,sortBy:{column:"created_at",order:"desc"}});if(error)throw error;
+  S.media=(data||[]).filter(x=>x.id&&x.name!==".emptyFolderPlaceholder").map(x=>({name:x.name,url:S.sb.storage.from("media").getPublicUrl(x.name).data.publicUrl,type:(x.metadata&&x.metadata.mimetype)||"",size:(x.metadata&&x.metadata.size)||0,at:x.created_at}));return S.media;}
+async function optimise(file){if(!/^image\/(jpeg|png)$/.test(file.type))return file;
+  const bmp=await createImageBitmap(file).catch(()=>null);if(!bmp)return file;const max=2000;if(file.size<350000&&bmp.width<=max)return file;
+  const s=Math.min(1,max/bmp.width),c=document.createElement("canvas");c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,"image/webp",.85));if(!blob||blob.size>=file.size)return file;return new File([blob],file.name.replace(/\.\w+$/,"")+".webp",{type:"image/webp"});}
+async function upload(files,onDone){const out=[];for(const f0 of files){
+    if(f0.size>50*1024*1024){toast(`${f0.name} is over 50 MB. Compress it first.`,true);continue;}
+    const f=await optimise(f0);const ext=(f.name.match(/\.(\w+)$/)||[,"bin"])[1].toLowerCase();const name=`${Date.now().toString(36)}-${slugify(f.name.replace(/\.\w+$/,""))||"file"}.${ext}`;
+    toast(`Uploading ${f0.name}…`);const {error}=await S.sb.storage.from("media").upload(name,f,{cacheControl:"31536000",contentType:f.type||undefined});
+    if(error){fail(error);continue;}out.push(S.sb.storage.from("media").getPublicUrl(name).data.publicUrl);}
+  if(out.length){toast(`Uploaded ${out.length} file${out.length>1?"s":""}.`);await listMedia(true);}onDone&&onDone(out);return out;}
+function dropZone(onFiles,accept){const d=document.createElement("label");d.className="drop";d.innerHTML=`<input type="file" multiple hidden accept="${accept||"image/*,video/mp4,application/pdf"}"><span class="dic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><b>Drop files here, or click to upload</b><span class="tiny">Photos are resized and converted to WebP automatically. Videos (MP4) and PDFs up to 50 MB.</span>`;
+  const inp=$("input",d);inp.onchange=()=>{onFiles([...inp.files]);inp.value="";};
+  d.ondragover=e=>{e.preventDefault();d.classList.add("over");};d.ondragleave=()=>d.classList.remove("over");d.ondrop=e=>{e.preventDefault();d.classList.remove("over");onFiles([...e.dataTransfer.files]);};return d;}
+const isImg=m=>/^image\//.test(m.type)||/\.(webp|jpe?g|png|gif|svg)$/i.test(m.name),isVid=m=>/^video\//.test(m.type)||/\.mp4$/i.test(m.name);
+function mediaTile(m){return `<span class="mt" style="${isImg(m)?`background-image:url('${esc(m.url)}')`:""}">${isImg(m)?"":isVid(m)?"VIDEO":"PDF"}</span><span class="mb">${esc(m.name.replace(/^[a-z0-9]+-/,""))}</span>`;}
+/* pick an image/video: returns a URL or null */
+function pickMedia(kind="image"){return new Promise(async res=>{let done=false,un=()=>{};const fin=v=>{if(done)return;done=true;un();closeModal();res(v);};
+  const body=document.createElement("div");
+  const draw=async()=>{let list=[];try{list=await listMedia();}catch(e){fail(e);}list=list.filter(m=>kind==="video"?isVid(m):kind==="image"?isImg(m):true);
+    const builtin=kind==="image"?Object.entries(S.schema.imageDefaults).filter(([k,u])=>!/\.svg$/.test(u)):[];
+    body.innerHTML="";body.append(dropZone(fs=>upload(fs,urls=>{if(urls.length===1)fin(urls[0]);else draw();}),kind==="video"?"video/mp4":kind==="image"?"image/*":undefined));
+    const g=document.createElement("div");g.innerHTML=`<h3 style="margin:18px 0 0">Uploaded</h3>${list.length?"":'<p class="muted">No uploads yet.</p>'}<div class="mgrid">${list.map((m,i)=>`<button type="button" class="mitem" data-u="${esc(m.url)}">${mediaTile(m)}</button>`).join("")}</div>`+
+      (builtin.length?`<h3 style="margin:18px 0 0">Photos already on the website</h3><div class="mgrid">${builtin.map(([k,u])=>`<button type="button" class="mitem" data-u="${esc(u)}"><span class="mt" style="background-image:url('${esc(u)}')"></span><span class="mb">${esc(k)}</span></button>`).join("")}</div>`:"")+
+      `<h3 style="margin:18px 0 6px">Or paste a link</h3><div class="row"><input id="pmUrl" placeholder="https://…" class="grow"><button class="btn" type="button" id="pmUse">Use link</button></div>`;
+    body.append(g);$$(".mitem",g).forEach(b=>b.onclick=()=>fin(b.dataset.u));$("#pmUse",g).onclick=()=>{const u=$("#pmUrl",g).value.trim();if(!/^(https:\/\/|\/)/.test(u))return toast("Links must start with https:// or /",true);fin(u);};};
+  openModal({title:kind==="video"?"Choose a video":"Choose an image",body,wide:true,actions:[{label:"Cancel",onClick:()=>fin(null)}]});un=watchClose(()=>fin(null));draw();});}
+
+/* ============================================================ form controls */
+function counter(len,lo,hi){const c=len===0?"var(--ink-3)":len<lo?"var(--warn)":len>hi?"var(--bad)":"var(--ok)";return `<span class="cnt" style="color:${c}">${len} characters${len&&len<lo?" · a bit short":len>hi?" · too long, Google will cut it":len?" · good length":""}</span>`;}
+function imgControl(val,onPick,{kind="image",def}={}){const w=document.createElement("div");w.className="imgpick";
+  const draw=v=>{w.innerHTML=(kind==="video"?`<span class="th" style="display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--ink-3)">${v?"VIDEO":"NONE"}</span>`:(imgSrc(v||def)?`<img class="th" src="${esc(imgSrc(v||def))}" alt="">`:`<span class="th" style="display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--ink-3)">No image</span>`))+
+    `<div style="min-width:0;display:grid;gap:6px"><span class="tiny" style="word-break:break-all">${esc(v?String(v).replace(/^https:\/\/[^/]+\/storage\/v1\/object\/public\/media\//,"uploads/"):(def?"Original":"Not set"))}</span><div class="row"><button class="btn btn-sm" type="button" data-a="pick">${v?"Change":"Choose"}</button>${v&&def!==undefined?'<button class="btn btn-sm btn-ghost" type="button" data-a="clear">Use original</button>':""}</div></div>`;
+    $("[data-a=pick]",w).onclick=async()=>{const u=await pickMedia(kind);if(u){draw(u);onPick(u);}};const c=$("[data-a=clear]",w);if(c)c.onclick=()=>{draw("");onPick("");};};
+  draw(val);return w;}
+function autoGrow(t){const f=()=>{t.style.height="auto";t.style.height=Math.min(t.scrollHeight+2,420)+"px";};t.addEventListener("input",f);setTimeout(f,0);}
+
+/* one CMS text field bound to cms_fields */
+function fieldControl(f,pv){const k=fkey(f.page,f.key),row=S.fields[k];const wrap=document.createElement("div");wrap.className="field";
+  const v=value(row,f.default),id="f_"+k.replace(/[^a-z0-9]/gi,"_");
+  const head=()=>`<div class="fhead"><label class="lbl" for="${id}">${esc(f.label)}</label>${isPending(S.fields[k])?'<span class="chg">Not live yet</span><button type="button" class="linkish" data-undo>Undo</button>':""}</div>`;
+  const status=document.createElement("div");status.className="help saveState";
+  const save=debounce(async val=>{status.textContent="Saving draft…";try{await saveField(f.page,f.key,val);status.textContent="Draft saved · preview updated";$(".fhead",wrap).outerHTML=head();bindUndo();softReload();}catch(e){status.textContent="";fail(e);}},700);
+  const bindUndo=()=>{const u=$("[data-undo]",wrap);if(u)u.onclick=async()=>{try{await saveField(f.page,f.key,null);rerender();softReload();}catch(e){fail(e);}};};
+  if(f.kind==="tags"){wrap.innerHTML=head()+`<textarea id="${id}" rows="5">${esc((v||[]).join("\n"))}</textarea><div class="help">One item per line.</div>`;const t=$("textarea",wrap);autoGrow(t);t.oninput=()=>save(t.value.split("\n").map(x=>x.trim()).filter(Boolean));}
+  else if(f.kind==="timeline"){wrap.innerHTML=head();const list=clone(v||[]);const box=document.createElement("div");wrap.append(box);
+    const draw=()=>{box.innerHTML=list.map((x,i)=>`<div class="li" style="padding:10px"><div class="grid2" style="grid-template-columns:110px 1fr;gap:8px"><input data-i="${i}" data-p="year" value="${esc(x.year)}" placeholder="Years" aria-label="Years"><input data-i="${i}" data-p="title" value="${esc(x.title)}" placeholder="Role or course" aria-label="Role or course"></div><div class="row" style="margin-top:8px"><input class="grow" data-i="${i}" data-p="place" value="${esc(x.place)}" placeholder="Place" aria-label="Place" style="flex:1"><button type="button" class="btn icon-btn btn-sm" data-up="${i}" aria-label="Move up">↑</button><button type="button" class="btn icon-btn btn-sm btn-danger" data-del="${i}" aria-label="Remove">✕</button></div></div>`).join("")+`<button type="button" class="btn btn-sm" data-add>+ Add entry</button>`;
+      $$("input",box).forEach(i=>i.oninput=()=>{list[+i.dataset.i][i.dataset.p]=i.value;save(clone(list));});
+      $$("[data-del]",box).forEach(b=>b.onclick=()=>{list.splice(+b.dataset.del,1);draw();save(clone(list));});
+      $$("[data-up]",box).forEach(b=>b.onclick=()=>{const i=+b.dataset.up;if(!i)return;[list[i-1],list[i]]=[list[i],list[i-1]];draw();save(clone(list));});
+      $("[data-add]",box).onclick=()=>{list.push({year:"",title:"",place:""});draw();};};draw();}
+  else{wrap.innerHTML=head()+(f.kind==="textarea"?`<textarea id="${id}" rows="3">${esc(v)}</textarea>`:`<input id="${id}" value="${esc(v)}">`);const inp=$("#"+id,wrap);if(f.kind==="textarea")autoGrow(inp);
+    inp.oninput=()=>save(inp.value);inp.onfocus=()=>pv&&pv.locate(livev(S.fields[k],f.default)||inp.value);
+    if(f.default&&f.kind!=="textarea"&&f.default.length<90)wrap.title="Original: "+f.default;}
+  wrap.append(status);bindUndo();return wrap;}
+
+/* list editor bound to cms_fields collections|NAME */
+function listEditor(name,pv){const spec=COLL[name],k=fkey("collections",name);const def=S.schema.collections[name];let list=clone(value(S.fields[k],def));
+  const box=document.createElement("div");const status=document.createElement("div");status.className="help saveState";
+  const save=debounce(async()=>{status.textContent="Saving draft…";try{await saveField("collections",name,clone(list));status.textContent="Draft saved · preview updated";drawHead();softReload();}catch(e){status.textContent="";fail(e);}},700);
+  const head=document.createElement("div");head.className="row";head.style.marginBottom="10px";
+  const drawHead=()=>{head.innerHTML=`<span class="muted grow">${list.length} item${list.length===1?"":"s"}${spec.fixed?" · wording can be edited, items are linked to other parts of the site":""}</span>${isPending(S.fields[k])?'<span class="chg">Not live yet</span><button type="button" class="linkish" data-undo>Undo</button>':""}`;
+    const u=$("[data-undo]",head);if(u)u.onclick=async()=>{try{await saveField("collections",name,null);list=clone(livev(S.fields[k],def));drawHead();draw();softReload();}catch(e){fail(e);}};};
+  const title=x=>{if(spec.scalar)return x;const c=spec.cols.find(c=>c[2]==="text");const v=Array.isArray(x)?x[c[0]]:x[c[0]];return v||"(untitled)";};
+  const get=(x,c)=>spec.scalar?x:x[c[0]];const set=(i,c,v)=>{if(spec.scalar)list[i]=v;else list[i][c[0]]=v;};
+  const draw=(openIdx)=>{box.innerHTML="";list.forEach((x,i)=>{const d=document.createElement("details");d.className="li";if(i===openIdx)d.open=true;
+      d.innerHTML=`<summary><span class="t">${esc(title(x))}</span>${spec.fixed?"":`<button type="button" class="btn icon-btn btn-sm" data-up aria-label="Move up">↑</button><button type="button" class="btn icon-btn btn-sm" data-down aria-label="Move down">↓</button><button type="button" class="btn icon-btn btn-sm btn-danger" data-del aria-label="Remove">✕</button>`}</summary><div class="lbody"></div>`;
+      const b=$(".lbody",d);
+      spec.cols.forEach(c=>{const fw=document.createElement("div");fw.className="field";const v=get(x,c);fw.innerHTML=`<label class="lbl">${esc(c[1])}</label>`;
+        if(c[2]==="image"||c[2]==="video"){const dflt=c[2]==="image"&&name==="VIDEOS"?S.schema.imageDefaults["vp_"+x[0]]:undefined;fw.append(imgControl(v,u=>{set(i,c,u);save();},{kind:c[2],def:dflt}));if(c[2]==="video"&&!v&&S.schema.collections.VIDEOS.every(o=>o[0]!==x[0]))fw.insertAdjacentHTML("beforeend",'<div class="help" style="color:var(--warn)">Upload the MP4 so this video can play.</div>');}
+        else if(c[2]==="select"){fw.insertAdjacentHTML("beforeend",`<select>${c[3].map(([o,l])=>`<option value="${o}" ${o===v?"selected":""}>${l}</option>`).join("")}</select>`);$("select",fw).onchange=e=>{set(i,c,e.target.value);save();};}
+        else if(c[2]==="lines"){fw.insertAdjacentHTML("beforeend",`<textarea rows="4">${esc((v||[]).join("\n"))}</textarea>`);const t=$("textarea",fw);autoGrow(t);t.oninput=()=>{set(i,c,t.value.split("\n").map(s=>s.trim()).filter(Boolean));save();};}
+        else{fw.insertAdjacentHTML("beforeend",c[2]==="textarea"?`<textarea rows="3">${esc(v)}</textarea>`:`<input value="${esc(v)}">`);const inp=$("input,textarea",fw);if(c[2]==="textarea")autoGrow(inp);
+          inp.oninput=()=>{set(i,c,inp.value);$(".t",d).textContent=title(list[i]);save();};inp.onfocus=()=>pv&&pv.locate(inp.value);}
+        b.append(fw);});
+      const st=e=>{e.preventDefault();e.stopPropagation();};
+      if(!spec.fixed){$("[data-del]",d).onclick=async e=>{st(e);if(!await confirmBox("Remove item?",`“${esc(title(x))}” will be removed when you publish.`,"Remove",true))return;list.splice(i,1);draw();save();};
+        $("[data-up]",d).onclick=e=>{st(e);if(!i)return;[list[i-1],list[i]]=[list[i],list[i-1]];draw(i-1);save();};
+        $("[data-down]",d).onclick=e=>{st(e);if(i===list.length-1)return;[list[i+1],list[i]]=[list[i],list[i+1]];draw(i+1);save();};}
+      box.append(d);});
+    if(spec.add){const a=document.createElement("button");a.type="button";a.className="btn btn-sm";a.textContent="+ Add "+(name==="REVIEWS"?"review":name==="VIDEOS"?"video":name==="GALLERY"||name==="DRAGSET"?"photo":"item");
+      a.onclick=()=>{list.push(spec.blank());draw(list.length-1);};box.append(a);}};
+  const w=document.createElement("div");w.append(head,box,status);drawHead();draw();return w;}
+
+/* ============================================================ views */
+const VIEWS={};
+function rerender(){if(S.view)go(S.view.name,S.view.arg,true);}
+function go(name,arg,keep){const allowed=NAV.filter(n=>n[2].includes(S.role)).map(n=>n[0]);if(!allowed.includes(name))name=allowed[0];
+  S.view={name,arg};const h="#"+name+(arg?"/"+arg:"");if(location.hash!==h)history[keep?"replaceState":"pushState"](null,"",h);
+  $$(".nav[data-v]").forEach(b=>b.setAttribute("aria-current",b.dataset.v===name?"page":"false"));
+  const v=$("#view");const y=keep?window.scrollY:0;v.innerHTML="";const nv=NAV.find(n=>n[0]===name)||[];$("#viewTitle").textContent=nv[1]||"";$("#viewSub").textContent=nv[5]||"";
+  Promise.resolve(VIEWS[name](v,arg)).catch(fail).then(()=>{if(keep)window.scrollTo(0,y);else window.scrollTo(0,0);});}
+window.addEventListener("hashchange",()=>{const [n,...a]=location.hash.slice(1).split("/");if(S.role&&(!S.view||n!==S.view.name||a.join("/")!==(S.view.arg||"")))go(n,a.join("/")||undefined);});
+
+/* ---------- Overview */
+const ICON=d=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+VIEWS.home=async v=>{
+  const hr=new Date().getHours(),greet=hr<12?"Good morning":hr<17?"Good afternoon":"Good evening";
+  let first="";try{const {data}=await S.sb.from("staff").select("full_name").eq("user_id",S.session.user.id);first=((data&&data[0]&&data[0].full_name)||"").trim().split(/\s+/)[0];}catch(e){}
+  let reqs=[];if(can("admin")){for(const t of ["appointments","callbacks","enquiries"]){const {data}=await S.sb.from(t).select("*").order("created_at",{ascending:false}).limit(200);(data||[]).forEach(r=>reqs.push({...r,_t:t}));}reqs.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));}
+  const {data:revs}=await S.sb.from("cms_revisions").select("*").order("created_at",{ascending:false}).limit(6);
+  const pend=pendingItems(),newN=reqs.filter(r=>r.status==="new").length,week=reqs.filter(r=>Date.now()-new Date(r.created_at)<7*864e5).length;
+  const posts=S.pages.filter(p=>p.type==="post"&&p.status==="published").length,drafts=S.pages.filter(p=>p.status==="draft").length;
+  const rs=allRoutes().map(x=>({...x,...seoScore(x)})),good=rs.filter(x=>!x.issues.length).length;
+  const bits=[];if(can("admin"))bits.push(newN?`<b>${newN} new patient request${newN>1?"s":""}</b> waiting for a call back`:"No new patient requests right now");
+  bits.push(pend.length?`${pend.length} change${pend.length>1?"s":""} waiting to publish`:"everything on the website is live");
+  const kp=(ic,k,val,d,go_,hot)=>`<button type="button" class="kpi${hot?" hot":""}" data-go="${go_}"><span class="ic">${ICON(ic)}</span><span class="k">${k}</span><span class="v">${val}</span><span class="d">${d}</span></button>`;
+  const I={req:'<path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',seo:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',up:'<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>',home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',team:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',pub:'<path d="M5 12l4 4L19 6"/>',link:'<path d="M10 14 21 3M15 3h6v6"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>'};
+  const kpis=(can("admin")?[kp(I.req,"New requests",newN,newN?"Call them back soon":"All caught up","requests",newN>0),kp(I.cal,"This week",week,"Requests in the last 7 days","requests")]:[kp(I.pub,"Waiting to publish",pend.length,pend.length?"Review and publish":"Everything is live","review",pend.length>0),kp(I.home,"Website pages",S.schema.pages.length+S.pages.filter(p=>p.type==="page"&&p.status==="published").length,"Main and custom pages",can("editor")?"pages":"seo")])
+    .concat([kp(I.pen,"Blog posts live",posts,drafts?`${drafts} draft${drafts>1?"s":""} in progress`:"Share tips patients search for",can("admin","editor")?"posts":"seo"),kp(I.seo,"SEO health",`${good}/${rs.length}`,good===rs.length?"All pages look good":`${rs.length-good} page${rs.length-good>1?"s":""} to improve`,"seo")]).join("");
+  const qa=(ic,t,d,go_)=>`<button type="button" class="qa" data-go="${go_}"><span class="ic">${ICON(ic)}</span><span><b>${t}</b><span>${d}</span></span></button>`;
+  const acts=[can("admin","editor")&&qa(I.pen,"Write a blog post","Opens a new draft","newpost"),can("admin","editor")&&qa(I.home,"Edit the home page","Text, photos, reviews","pages/home"),qa(I.seo,"Improve SEO","Titles and descriptions","seo"),qa(I.up,"Upload photos","Media library","media"),can("admin")&&qa(I.phone,"Update contact details","Phone, email, address","settings"),can("admin")&&qa(I.team,"Add a team member","Logins and roles","team"),can("seo")&&qa(I.link,"Add a redirect","Keep old links working","seo/redirects")].filter(Boolean).join("");
+  const reqRows=reqs.slice(0,5).map(r=>`<div class="prow"><span class="avatar sm">${esc((r.patient_name||r.name||"?").slice(0,1))}</span><div class="m"><b>${esc(r.patient_name||r.name)}</b><span>${esc(r._t==="appointments"?(r.concern||"Appointment"):r._t==="callbacks"?"Callback request":"Message")} · ${esc(ago(r.created_at))}</span></div><span class="pill st-${esc(r.status)}">${esc(r.status)}</span></div>`).join("");
+  const pendRows=pend.slice(0,6).map(x=>`<div class="prow"><span class="avatar sm" style="background:var(--warnbg);color:var(--warn)">•</span><div class="m"><b>${esc(x.label)}</b><span>${esc(x.where)} · ${esc(ago(x.at))}</span></div></div>`).join("");
+  const revRows=(revs||[]).map(r=>`<div class="prow"><span class="avatar sm" style="background:var(--lilac);color:var(--plum)">${esc((r.user_email||"?").slice(0,1))}</span><div class="m"><b>${esc(entityLabel(r))}</b><span>${esc(r.action==="publish"?"Published":r.action==="unpublish"?"Unpublished":"Restored to draft")} by ${esc((r.user_email||"").split("@")[0])} · ${esc(ago(r.created_at))}</span></div></div>`).join("");
+  v.innerHTML=`<section class="hero"><div><h2>${greet}${first?", "+esc(first):""}</h2><p>${bits.join(" · ")}.</p></div>
+    <div class="row">${can("admin")?'<button class="btn solid" data-go="requests" type="button">View requests</button>':pend.length?'<button class="btn solid" data-go="review" type="button">Review &amp; publish</button>':""}<button class="btn" data-go="preview" type="button">Preview site</button><a class="btn" href="/" target="_blank" rel="noopener">Live site ↗</a></div></section>
+    <div class="kpis">${kpis}</div>
+    <div class="actions">${acts}</div>
+    <div class="ov"><div class="panel"><header><h3>${can("admin")?"Latest patient requests":"Waiting to publish"}</h3><button class="linkish" data-go="${can("admin")?"requests":"review"}" type="button">${can("admin")?"See all":"Review"} →</button></header>${(can("admin")?reqRows:pendRows)||`<div class="empty" style="padding:30px">${can("admin")?"No requests yet. They’ll appear here as soon as patients book.":"Nothing waiting. Everything is live."}</div>`}</div>
+    <div class="panel"><header><h3>Recent activity</h3><button class="linkish" data-go="activity" type="button">History →</button></header>${revRows||'<div class="empty" style="padding:30px">Nothing published yet.</div>'}</div></div>`;
+  $$("[data-go]",v).forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==="review")return openReview();if(g==="preview")return window.open(previewUrl("/"),"_blank","noopener");if(g==="newpost")return newPage("post");const [n,...a]=g.split("/");go(n,a.join("/")||undefined);});};
+
+/* ---------- Website pages */
+const PAGE_THUMB={services:"consultTalk",conditions:"consultDesk",videos:"drDesk",check:"consultReview",gallery:"lounge",contact:"storefront",book:"reception",privacy:"reception2"};
+VIEWS.pages=(v,arg)=>{if(arg)return pageEditor(v,arg);
+  const pend=pendingItems();
+  v.innerHTML=`<p class="muted" style="margin:0 0 18px">Pick a page to edit its text, photos and lists. Changes are saved as drafts, shown in the preview, and go live only when you publish.</p><div class="cards">${S.schema.pages.map(p=>{
+    const n=pend.filter(x=>x.entity==="field"&&(x.key.startsWith(p.id+"|")||(x.key.startsWith("collections|")&&(COLL[x.key.split("|")[1]]||{}).page===p.id)||(x.key.startsWith("images|")&&(S.schema.images.find(i=>"images|"+i.key===x.key)||{}).page===p.id))).length;
+    const nf=S.schema.fields.filter(f=>f.page===p.id).length,nl=Object.values(COLL).filter(c=>c.page===p.id).length,ni=S.schema.images.filter(i=>i.page===p.id).length;
+    const sl=S.schema.images.find(i=>i.page===p.id);const th=sl?(value(S.fields[fkey("images",sl.key)],"")||sl.default):(imgSrc(PAGE_THUMB[p.id])||"/img/og-image.jpg");
+    return `<button type="button" class="pcard thumb" data-p="${p.id}"><span class="pth" style="background-image:url('${esc(th)}')">${n?`<span class="pill p-draft">${n} waiting to publish</span>`:'<span class="pill p-live"><span class="dot"></span>Live</span>'}</span><span class="pb"><h3>${esc(p.name)}</h3><span class="tiny">${esc(p.route)}</span><span class="muted">${nf} text blocks${ni?` · ${ni} photo${ni>1?"s":""}`:""}${nl?` · ${nl} list${nl>1?"s":""}`:""}</span></span></button>`;}).join("")}
+    <button type="button" class="pcard new" data-new><span><span class="plus">+</span><h3>Create a new page</h3><span class="muted">Landing pages, campaign pages, a new service</span></span></button></div>`;
+  $$("[data-p]",v).forEach(b=>b.onclick=()=>go("pages",b.dataset.p));$("[data-new]",v).onclick=()=>newPage("page");};
+
+function pageEditor(v,id){const P=S.schema.pages.find(p=>p.id===id);if(!P)return go("pages");$("#viewTitle").textContent=P.name;
+  const pv=previewPane(P.route,P.name);const form=document.createElement("div");form.className="ed-form";
+  const top=document.createElement("div");top.className="row";top.innerHTML=`<button class="btn btn-sm" type="button" data-back>← All pages</button><span class="grow"></span>${can("admin","editor","seo")?`<button class="btn btn-sm" type="button" data-seo>SEO for this page</button>`:""}<button class="btn btn-sm btn-primary" type="button" data-pub>Publish this page</button>`;
+  $("[data-back]",top).onclick=()=>go("pages");const sb=$("[data-seo]",top);if(sb)sb.onclick=()=>seoEditor(P.route);
+  $("[data-pub]",top).onclick=()=>openReview(x=>x.entity==="field"&&(x.route===P.route||x.key.startsWith(P.id+"|")));
+  form.append(top);
+  form.insertAdjacentHTML("beforeend",`<div class="note">Edit the text here. The preview updates a moment later and highlights what you clicked. Nothing goes live until you publish.</div>`);
+  const groups={};S.schema.fields.filter(f=>f.page===id).forEach(f=>(groups[f.group||"Text"]=groups[f.group||"Text"]||[]).push(f));
+  const mk=(title,count,open)=>{const d=document.createElement("details");d.className="grp";d.open=!!open;d.innerHTML=`<summary>${esc(title)}<span class="tiny">${count}</span></summary><div class="gbody"></div>`;form.append(d);return $(".gbody",d);};
+  Object.entries(groups).sort((a,b)=>(b[0]==="Top of page")-(a[0]==="Top of page")).forEach(([g,fs],gi)=>{const b=mk(g,fs.length+" field"+(fs.length>1?"s":""),gi===0);fs.forEach(f=>b.append(fieldControl(f,pv)));});
+  const slots=S.schema.images.filter(i=>i.page===id);
+  if(slots.length){const b=mk("Photos",slots.length);const g=document.createElement("div");g.className="imgslots";g.style.marginTop="14px";
+    slots.forEach(sl=>{const k=fkey("images",sl.key),cur=value(S.fields[k],"");const c=document.createElement("div");c.className="slot";
+      c.innerHTML=`<img src="${esc(cur||sl.default)}" alt=""><div class="sb"><b style="font-size:12.5px">${esc(sl.label)}</b>${isPending(S.fields[k])?'<span class="chg" style="justify-self:start">Not live yet</span>':""}<div class="row"><button class="btn btn-sm" type="button" data-a="pick">Replace</button>${cur?'<button class="btn btn-sm btn-ghost" type="button" data-a="reset">Original</button>':""}</div></div>`;
+      $("[data-a=pick]",c).onclick=async()=>{const u=await pickMedia("image");if(!u)return;try{await saveField("images",sl.key,u);rerender();softReload();}catch(e){fail(e);}};
+      const r=$("[data-a=reset]",c);if(r)r.onclick=async()=>{try{await saveField("images",sl.key,S.fields[k].published?sl.default:null);rerender();softReload();}catch(e){fail(e);}};g.append(c);});
+    b.append(g);b.insertAdjacentHTML("beforeend",'<p class="help">Use sharp photos at least 1600 px wide. They’re converted to WebP automatically.</p>');}
+  Object.entries(COLL).filter(([,c])=>c.page===id).forEach(([n,c])=>mk(c.label,"list").append(listEditor(n,pv)));
+  const ed=document.createElement("div");ed.className="ed";ed.append(form,pv);v.append(ed);}
+
+/* ---------- Blog & custom pages */
+const RESERVED=["blog","admin","api","img","videos","media","templates","about","conditions","services","health-check","gallery","contact","book-appointment","privacy-policy"];
+async function newPage(type){const d=await ask(type==="post"?"New blog post":"New page",`<div class="field"><label class="lbl">Title</label><input name="title" required maxlength="120" placeholder="${type==="post"?"e.g. 5 breakfast swaps for steadier glucose":"e.g. PCOD clinic"}"></div><div class="field"><label class="lbl">Web address</label><div class="row" style="flex-wrap:nowrap"><span class="muted">${type==="post"?"/blog/":"/"}</span><input name="slug" placeholder="filled from the title"></div><div class="help">Short, lowercase words joined by hyphens. Good for SEO.</div></div>`,"Create",
+  x=>{const s=slugify(x.slug||x.title);if(!x.title.trim())return"Add a title.";if(!s)return"Add a web address.";if(type==="page"&&RESERVED.includes(s))return"That address is used by the website already.";if(S.pages.some(p=>p.type===type&&p.slug===s))return"Another "+(type==="post"?"post":"page")+" already uses that address.";});
+  if(!d)return;const slug=slugify(d.slug||d.title);
+  const {data,error}=await S.sb.from("cms_pages").insert({type,slug,draft:{title:d.title.trim(),excerpt:"",body:"",cover:"",author:type==="post"?"Dr. Akanksha Gautam":"",hide_cta:false},...stamp()}).select().single();
+  if(error)return fail(error);S.pages.unshift(data);go("posts",data.id);}
+VIEWS.posts=(v,arg)=>{if(arg)return postEditor(v,arg);
+  const f=S.postFilter||"all";const list=S.pages.filter(p=>p.status!=="archived"&&(f==="all"||p.type===f));
+  const stat=p=>p.status==="published"?(same(p.draft,p.published)||!p.draft?'<span class="pill p-live"><span class="dot"></span>Live</span>':'<span class="pill p-draft">Live · unpublished edits</span>'):'<span class="pill p-off">Draft</span>';
+  v.innerHTML=`<div class="row" style="margin-bottom:16px"><div class="tabs" style="margin:0">${[["all","All"],["post","Blog posts"],["page","Pages"]].map(([k,l])=>`<button class="tab" data-f="${k}" aria-pressed="${k===f}">${l}</button>`).join("")}</div><span class="grow"></span><button class="btn" data-new="page" type="button">+ New page</button><button class="btn btn-primary" data-new="post" type="button">+ New blog post</button></div>
+  ${list.length?`<table class="tbl"><thead><tr><th>Title</th><th class="hide-m">Address</th><th>Status</th><th class="hide-m">Last edit</th></tr></thead><tbody>${list.map(p=>{const d=p.draft||p.published||{};return `<tr class="click" data-id="${p.id}"><td><b>${esc(d.title||"(untitled)")}</b><div class="tiny">${p.type==="post"?"Blog post":"Page"}</div></td><td class="hide-m"><span class="tiny">${esc(routeOf(p))}</span></td><td>${stat(p)}</td><td class="hide-m"><span class="tiny">${esc(ago(p.updated_at))}<br>${esc(p.updated_by||"")}</span></td></tr>`;}).join("")}</tbody></table>`
+  :`<div class="card empty"><h2 style="margin-bottom:6px">No ${f==="page"?"pages":f==="post"?"blog posts":"blog posts or pages"} yet</h2><p class="muted">Blog posts appear at /blog and help the site rank for questions patients search for.</p></div>`}`;
+  $$("[data-f]",v).forEach(b=>b.onclick=()=>{S.postFilter=b.dataset.f;rerender();});$$("[data-new]",v).forEach(b=>b.onclick=()=>newPage(b.dataset.new));$$("tr[data-id]",v).forEach(r=>r.onclick=()=>go("posts",r.dataset.id));};
+
+/* rich text */
+const ALLOWED={H2:[],H3:[],H4:[],P:[],BR:[],STRONG:[],B:[],EM:[],I:[],U:[],A:["href","target"],UL:[],OL:[],LI:[],BLOCKQUOTE:[],IMG:["src","alt","width","height"],FIGURE:[],FIGCAPTION:[],HR:[]};
+function cleanHtml(html){const doc=new DOMParser().parseFromString(`<div>${html}</div>`,"text/html");const root=doc.body.firstChild;
+  const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3)return;if(c.nodeType!==1){c.remove();return;}walk(c);
+    let tag=c.tagName;if(tag==="H1")tag="H2";if(tag==="DIV"||tag==="SECTION"||tag==="ARTICLE")tag="P";if(tag==="H5"||tag==="H6")tag="H4";
+    if(!ALLOWED[tag]){if(["SCRIPT","STYLE","IFRAME","OBJECT","EMBED","META","LINK","TITLE","SVG","FORM","INPUT","BUTTON"].includes(c.tagName)){c.remove();return;}c.replaceWith(...c.childNodes);return;}
+    const el=tag===c.tagName?c:(()=>{const x=doc.createElement(tag);x.append(...c.childNodes);c.replaceWith(x);return x;})();
+    [...el.attributes].forEach(a=>{if(!ALLOWED[tag].includes(a.name))el.removeAttribute(a.name);});
+    if(el.hasAttribute("href")&&!/^(https?:|mailto:|tel:|\/|#)/i.test(el.getAttribute("href")))el.removeAttribute("href");
+    if(el.hasAttribute("src")&&!/^(https:|\/)/i.test(el.getAttribute("src")))el.remove();});};
+  walk(root);return root.innerHTML.replace(/<p>(\s|&nbsp;|<br>)*<\/p>/g,"").trim();}
+function richEditor(html,onChange){const w=document.createElement("div");w.className="rte";
+  w.innerHTML=`<div class="rte-bar">${[["h2","Heading"],["h3","Subheading"],["p","Text"],"|",["bold","<b>B</b>"],["italic","<i>I</i>"],"|",["ul","• List"],["ol","1. List"],["quote","“ Quote"],"|",["link","Link"],["unlink","Unlink"],["image","Image"],["hr","Line"],"|",["clear","Clear format"],["undo","↶"],["redo","↷"],["src","HTML"]].map(b=>b==="|"?'<span class="sep"></span>':`<button type="button" data-c="${b[0]}" title="${b[0]}">${b[1]}</button>`).join("")}</div>
+  <div class="rte-body prose" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Article body"></div><textarea class="rte-src" hidden aria-label="HTML source"></textarea>`;
+  const body=$(".rte-body",w),src=$(".rte-src",w);body.innerHTML=html||"<p></p>";let range=null;
+  const emit=debounce(()=>onChange(cleanHtml(src.hidden?body.innerHTML:src.value)),700);
+  body.addEventListener("input",emit);src.addEventListener("input",emit);
+  document.addEventListener("selectionchange",()=>{const s=getSelection();if(s.rangeCount&&body.contains(s.anchorNode))range=s.getRangeAt(0).cloneRange();});
+  const restore=()=>{body.focus();if(range){const s=getSelection();s.removeAllRanges();s.addRange(range);}};
+  body.addEventListener("paste",e=>{const h=e.clipboardData.getData("text/html");if(!h)return;e.preventDefault();document.execCommand("insertHTML",false,cleanHtml(h));});
+  $$("[data-c]",w).forEach(b=>b.onmousedown=e=>e.preventDefault());
+  $$("[data-c]",w).forEach(b=>b.onclick=async()=>{const c=b.dataset.c;
+    if(c==="src"){if(src.hidden){src.value=cleanHtml(body.innerHTML);src.hidden=false;body.hidden=true;b.style.background="var(--lilac)";}else{body.innerHTML=cleanHtml(src.value);src.hidden=true;body.hidden=false;b.style.background="";}return;}
+    if(!src.hidden)return toast("Switch off HTML view to use the toolbar.",true);
+    const ex=(cmd,val)=>{restore();document.execCommand(cmd,false,val);emit();};
+    if(c==="h2"||c==="h3"||c==="p")ex("formatBlock","<"+c+">");else if(c==="quote")ex("formatBlock","<blockquote>");
+    else if(c==="bold"||c==="italic"||c==="undo"||c==="redo"||c==="unlink")ex(c);else if(c==="ul")ex("insertUnorderedList");else if(c==="ol")ex("insertOrderedList");else if(c==="hr")ex("insertHorizontalRule");else if(c==="clear")ex("removeFormat");
+    else if(c==="link"){const saved=range;const d=await ask("Add a link",`<div class="field"><label class="lbl">Link address</label><input name="href" placeholder="https://… or /book-appointment" required></div><label class="switch"><input type="checkbox" name="nw"> Open in a new tab</label>`,"Add link",x=>!/^(https?:\/\/|\/|mailto:|tel:)/.test(x.href.trim())?"Links start with https://, / , mailto: or tel:":null);
+      if(!d)return;range=saved;restore();if(getSelection().isCollapsed)document.execCommand("insertHTML",false,`<a href="${esc(d.href.trim())}"${d.nw?' target="_blank"':""}>${esc(d.href.trim())}</a>`);else{document.execCommand("createLink",false,d.href.trim());if(d.nw){const a=getSelection().anchorNode.parentElement.closest("a");a&&a.setAttribute("target","_blank");}}emit();}
+    else if(c==="image"){const saved=range;const u=await pickMedia("image");if(!u)return;const d=await ask("Describe the image",`<div class="field"><label class="lbl">Alt text</label><input name="alt" placeholder="e.g. Plate with balanced Indian breakfast" required></div><div class="help">Describes the image for Google and for people using screen readers.</div>`,"Insert",x=>!x.alt.trim()?"Alt text helps SEO. Please add a short description.":null);
+      range=saved;restore();document.execCommand("insertHTML",false,`<img src="${esc(u)}" alt="${esc(d?d.alt.trim():"")}">`);emit();}});
+  return w;}
+
+function postEditor(v,id){const p=S.pages.find(x=>x.id===id);if(!p)return go("posts");const isPost=p.type==="post";
+  const d=clone(p.draft||p.published||{});let route=routeOf(p);$("#viewTitle").textContent=d.title||"Untitled";
+  const pv=previewPane(route,d.title);const form=document.createElement("div");form.className="ed-form";
+  const live=p.status==="published",dirty=()=>!same(p.draft,p.published);
+  const top=document.createElement("div");top.className="card";top.style.padding="14px 16px";
+  const drawTop=()=>{top.innerHTML=`<div class="row"><button class="btn btn-sm" type="button" data-back>← Back</button><span class="grow"></span>${live?(dirty()?'<span class="pill p-draft">Live · unpublished edits</span>':'<span class="pill p-live"><span class="dot"></span>Live</span>'):'<span class="pill p-off">Draft, not on the site</span>'}</div>
+    <div class="row" style="margin-top:12px"><button class="btn btn-primary btn-sm" type="button" data-pub>${live?"Publish changes":"Publish"}</button>${live?'<button class="btn btn-sm" type="button" data-unpub>Unpublish</button>':""}${live?`<a class="btn btn-sm" href="${esc(route)}" target="_blank" rel="noopener">View live ↗</a>`:""}${can("admin")?'<button class="btn btn-sm btn-danger" type="button" data-del>Delete</button>':""}<span class="saveState grow" style="text-align:right" id="pst"></span></div>`;
+    $("[data-back]",top).onclick=()=>go("posts");
+    $("[data-pub]",top).onclick=async()=>{if(!(p.draft&&p.draft.title))return toast("Add a title first.",true);if(isPost&&!(p.draft.body||"").replace(/<[^>]+>/g,"").trim())return toast("The post has no text yet.",true);
+      if(!await confirmBox(live?"Publish changes?":"Publish this "+(isPost?"post":"page")+"?",`It will be live at <b>${esc(SITE+route)}</b>${isPost&&!live?" and listed on the blog":""}.`,"Publish"))return;
+      try{await publish([{entity:"page",key:p.id}]);toast("Published. Live within a minute.");rerender();}catch(e){fail(e);}};
+    const u=$("[data-unpub]",top);if(u)u.onclick=async()=>{if(!await confirmBox("Unpublish?","It will be taken off the website. Your text stays saved as a draft. Consider adding a redirect in SEO so old links still work.","Unpublish",true))return;
+      try{const {error}=await S.sb.rpc("cms_unpublish_page",{p_id:p.id});if(error)throw error;await loadCms();toast("Unpublished.");rerender();}catch(e){fail(e);}};
+    const del=$("[data-del]",top);if(del)del.onclick=async()=>{if(!await confirmBox("Delete permanently?","This removes the "+(isPost?"post":"page")+" and its drafts. This can’t be undone.","Delete",true))return;
+      const {error}=await S.sb.from("cms_pages").delete().eq("id",p.id);if(error)return fail(error);S.pages=S.pages.filter(x=>x.id!==p.id);toast("Deleted.");go("posts");};};
+  drawTop();form.append(top);
+  const save=debounce(async()=>{const st=$("#pst");st.textContent="Saving draft…";const row={draft:clone(d),...stamp()};const {error}=await S.sb.from("cms_pages").update(row).eq("id",p.id);
+    if(error){st.textContent="";return fail(error);}Object.assign(p,row);refreshPending();drawTop();$("#pst").textContent="Draft saved";softReload();},800);
+  const fld=(label,html,help)=>{const w=document.createElement("div");w.className="field";w.innerHTML=`<label class="lbl">${label}</label>${html}${help?`<div class="help">${help}</div>`:""}`;return w;};
+  const card=document.createElement("div");card.className="card";form.append(card);
+  const t=fld("Title",`<input value="${esc(d.title)}" maxlength="120">`);$("input",t).oninput=e=>{d.title=e.target.value;$("#viewTitle").textContent=d.title||"Untitled";save();drawSerp();};card.append(t);
+  const sl=fld("Web address",`<div class="row" style="flex-wrap:nowrap"><span class="muted">${isPost?"/blog/":"/"}</span><input value="${esc(p.slug)}"><button class="btn btn-sm" type="button">Change</button></div>`,live?"Changing the address of a live page breaks old links unless a redirect is added. We’ll offer to add one.":"");
+  $("button",sl).onclick=async()=>{const ns=slugify($("input",sl).value);if(!ns||ns===p.slug)return;if(!isPost&&RESERVED.includes(ns))return toast("That address is used by the website already.",true);
+    let redirect=false;if(live){const a=await ask("Change web address",`<p style="margin-top:0">From <b>${esc(route)}</b> to <b>${esc((isPost?"/blog/":"/")+ns)}</b>.</p><label class="switch"><input type="checkbox" name="r" checked> Redirect the old address to the new one (recommended for SEO)</label>`,"Change address");if(!a)return;redirect=a.r;}
+    const {error}=await S.sb.from("cms_pages").update({slug:ns,...stamp()}).eq("id",p.id);if(error)return fail(error);
+    const old=route;p.slug=ns;route=routeOf(p);
+    if(S.seo[old]){await saveSeo(route,value(S.seo[old],null)).catch(()=>{});}
+    if(redirect){const {error:e2}=await S.sb.from("cms_redirects").insert({from_path:old,to_path:route,code:301,created_by:who()});if(e2)fail(e2);}
+    await loadCms();toast("Address changed"+(redirect?" and redirect added.":"."));rerender();};
+  card.append(sl);
+  const ex=fld(isPost?"Summary":"Intro line",`<textarea rows="2" maxlength="300">${esc(d.excerpt)}</textarea>`,isPost?"Shown on the blog list and used as the Google description unless you set one in SEO.":"Shown under the page heading.");
+  const ta=$("textarea",ex);autoGrow(ta);ta.oninput=()=>{d.excerpt=ta.value;save();drawSerp();};card.append(ex);
+  const cv=fld("Cover image","");cv.append(imgControl(d.cover,u=>{d.cover=u;save();}));card.append(cv);
+  if(isPost){const au=fld("Author",`<input value="${esc(d.author)}">`);$("input",au).oninput=e=>{d.author=e.target.value;save();};card.append(au);}
+  const cta=document.createElement("label");cta.className="switch";cta.innerHTML=`<input type="checkbox" ${d.hide_cta?"":"checked"}> Show the “Book appointment” banner at the end`;$("input",cta).onchange=e=>{d.hide_cta=!e.target.checked;save();};card.append(cta);
+  const bodyF=document.createElement("div");bodyF.className="field";bodyF.innerHTML=`<label class="lbl">${isPost?"Article":"Page content"}</label>`;bodyF.append(richEditor(d.body,h=>{d.body=h;save();}));
+  bodyF.insertAdjacentHTML("beforeend",'<div class="help">Use “Heading” for main sections and “Subheading” inside them. The page title is the only main heading (H1).</div>');form.append(bodyF);
+  const seoBox=document.createElement("div");seoBox.className="card";const drawSerp=()=>{const s=value(S.seo[route],{})||{};const T=s.title||`${d.title||"Untitled"} | ${value(S.settings.site_title_suffix,S.schema.settings.site_title_suffix)}`,D=s.description||d.excerpt||"";
+    seoBox.innerHTML=`<div class="row" style="margin-bottom:10px"><h3 class="grow">How it looks on Google</h3><button class="btn btn-sm" type="button">Edit SEO</button></div>${serp(route,T,D)}${!D?'<p class="help" style="color:var(--warn)">Add a summary or an SEO description so Google shows a good snippet.</p>':""}`;$("button",seoBox).onclick=()=>seoEditor(route,d.title);};
+  drawSerp();form.append(seoBox);
+  const ed=document.createElement("div");ed.className="ed";ed.append(form,pv);v.append(ed);}
+
+/* ---------- SEO */
+function serp(route,t,d){return `<div class="serp"><div class="u">avanyahealthcare.com${route==="/"?"":esc(route.replace(/\//g," › ").replace(/^ › /," › "))}</div><div class="tt">${esc(t.length>62?t.slice(0,60)+"…":t)}</div><div class="dd">${esc(d.length>162?d.slice(0,158)+"…":d)||'<i style="color:#999">No description: Google will pick some text from the page.</i>'}</div></div>`;}
+function allRoutes(){const r=S.schema.pages.map(p=>({route:p.route,name:p.name,title:p.title,desc:p.description,kind:"Main page"}));
+  const sfx=value(S.settings.site_title_suffix,S.schema.settings.site_title_suffix);
+  if(S.pages.some(p=>p.type==="post"&&p.status==="published"))r.push({route:"/blog",name:"Blog",title:`${value(S.settings.blog_title,"Health blog")}`,desc:value(S.settings.blog_intro,""),kind:"Blog"});
+  S.pages.filter(p=>p.status!=="archived").forEach(p=>{const d=p.draft||p.published||{};r.push({route:routeOf(p),name:d.title||p.slug,title:`${d.title||""} | ${sfx}`,desc:d.excerpt||"",kind:(p.type==="post"?"Blog post":"Page")+(p.status==="published"?"":" (draft)")});});return r;}
+function seoScore(x){const s=value(S.seo[x.route],{})||{};const t=s.title||x.title||"",d=s.description||x.desc||"";const issues=[];
+  if(t.length<30)issues.push("Title short");if(t.length>60)issues.push("Title long");if(!d)issues.push("No description");else if(d.length<70)issues.push("Description short");else if(d.length>160)issues.push("Description long");
+  if(s.noindex)issues.push("Hidden from Google");return {t,d,s,issues};}
+VIEWS.seo=(v,arg)=>{const tab=arg||"pages";const tabs=[["pages","Page titles & descriptions"],["site","Tracking & verification"],["redirects","Redirects"],["tools","Sitemap & tools"]];
+  v.innerHTML=`<div class="tabs">${tabs.map(([k,l])=>`<button class="tab" data-t="${k}" aria-pressed="${k===tab}">${l}</button>`).join("")}</div><div id="seoBody"></div>`;
+  $$("[data-t]",v).forEach(b=>b.onclick=()=>go("seo",b.dataset.t==="pages"?undefined:b.dataset.t));const B=$("#seoBody",v);
+  if(tab==="pages"){const rs=allRoutes().map(x=>({...x,...seoScore(x)}));const bad=rs.filter(x=>x.issues.length).length;
+    B.innerHTML=`<div class="row" style="margin-bottom:14px"><span class="pill ${bad?"p-draft":"p-live"}">${bad?`${bad} of ${rs.length} pages need attention`:`All ${rs.length} pages look good`}</span><span class="muted">Click a row to edit. Titles: 30–60 characters. Descriptions: 70–160.</span></div>
+    <table class="tbl"><thead><tr><th>Page</th><th>Google title</th><th class="hide-m">Description</th><th>Check</th></tr></thead><tbody>${rs.map(x=>`<tr class="click" data-r="${esc(x.route)}"><td><b>${esc(x.name)}</b><div class="tiny">${esc(x.route)} · ${esc(x.kind)}</div></td><td>${esc(x.t)}<div class="tiny">${x.t.length} chars${x.s.title?" · custom":""}</div></td><td class="hide-m"><span class="tiny">${esc(x.d.slice(0,140))}${x.d.length>140?"…":""}</span></td><td>${x.issues.length?x.issues.map(i=>`<span class="pill ${/Hidden/.test(i)?"p-off":"p-draft"}" style="margin:0 4px 4px 0">${esc(i)}</span>`).join(""):'<span class="pill p-live">Good</span>'}${isPending(S.seo[x.route])?'<span class="chg">Not live yet</span>':""}</td></tr>`).join("")}</tbody></table>`;
+    $$("tr[data-r]",B).forEach(r=>r.onclick=()=>seoEditor(r.dataset.r));}
+  if(tab==="site"){B.innerHTML=`<div class="card"><p class="muted" style="margin-top:0">These go into every page. Save, preview, then publish from “Review &amp; publish”.</p><div id="sf"></div></div>`;
+    const sf=$("#sf",B);sf.className="fgrid";SEO_SETTINGS.forEach(k=>sf.append(settingControl(k)));}
+  if(tab==="redirects")drawRedirects(B);
+  if(tab==="tools"){B.innerHTML=`<div class="cards">${[["Sitemap","/sitemap.xml","The list of pages Google should index. Updates by itself when you publish pages and posts. Submit it once in Google Search Console."],["robots.txt","/robots.txt","Tells search engines what not to crawl (the admin area and internal APIs)."],
+      ["Google Search Console","https://search.google.com/search-console","See search clicks and indexing problems. Verify the site using the code in “Tracking & verification”."],["PageSpeed Insights","https://pagespeed.web.dev/analysis?url="+encodeURIComponent(SITE),"Check loading speed and Core Web Vitals on mobile and desktop."],
+      ["Rich Results Test","https://search.google.com/test/rich-results?url="+encodeURIComponent(SITE),"Check the structured data (schema) Google sees on each page."],["Google Business Profile","https://business.google.com/","Keep the clinic’s address, hours and phone matching the website."]]
+      .map(([t,u,d])=>`<a class="pcard" href="${u}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><h3>${t} ↗</h3><span class="muted">${d}</span></a>`).join("")}</div>
+      <div class="note" style="margin-top:16px">Built in already: canonical links, Open Graph and Twitter cards, physician and clinic schema, breadcrumb schema on every inner page, article schema on blog posts, noindex on previews, and automatic sitemap updates.</div>`;}};
+function drawRedirects(B){B.innerHTML=`<div class="card" style="margin-bottom:16px"><h3 style="margin-bottom:10px">Add a redirect</h3><form id="rdf" class="row" style="align-items:flex-end"><div class="grow"><label class="lbl">Old address</label><input name="from" placeholder="/old-page" required></div><div class="grow"><label class="lbl">Send visitors to</label><input name="to" placeholder="/new-page or https://…" required></div><div><label class="lbl">Type</label><select name="code"><option value="301">Permanent (301)</option><option value="302">Temporary (302)</option></select></div><button class="btn btn-primary" type="submit">Add</button></form><p class="help">Use when a page moves or is removed, so old links and Google rankings carry over. Redirects work straight away (no publish step).</p></div>
+  ${S.redirects.length?`<table class="tbl"><thead><tr><th>From</th><th>To</th><th>Type</th><th></th></tr></thead><tbody>${S.redirects.map(r=>`<tr><td>${esc(r.from_path)}</td><td>${esc(r.to_path)}</td><td>${r.code}${r.active?"":' <span class="pill p-off">Off</span>'}</td><td style="text-align:right;white-space:nowrap"><button class="btn btn-sm" data-tg="${r.id}">${r.active?"Turn off":"Turn on"}</button> <button class="btn btn-sm btn-danger" data-rm="${r.id}">Delete</button></td></tr>`).join("")}</tbody></table>`:'<div class="card empty">No redirects yet.</div>'}`;
+  $("#rdf",B).onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));let from="/"+f.from.trim().replace(/^https?:\/\/[^/]+/,"").replace(/^\/+/,"");from=from.replace(/\/+$/,"")||"/";const to=f.to.trim();
+    if(from==="/")return toast("You can’t redirect the home page.",true);if(!/^(\/|https:\/\/)/.test(to))return toast("“Send visitors to” must start with / or https://",true);if(from===to)return toast("Old and new address are the same.",true);
+    const {error}=await S.sb.from("cms_redirects").insert({from_path:from,to_path:to,code:+f.code,created_by:who()});if(error)return fail(/duplicate/.test(error.message)?{message:"There is already a redirect from that address."}:error);await loadCms();toast("Redirect added.");drawRedirects(B);};
+  $$("[data-tg]",B).forEach(b=>b.onclick=async()=>{const r=S.redirects.find(x=>x.id===b.dataset.tg);const {error}=await S.sb.from("cms_redirects").update({active:!r.active}).eq("id",r.id);if(error)return fail(error);await loadCms();drawRedirects(B);});
+  $$("[data-rm]",B).forEach(b=>b.onclick=async()=>{if(!await confirmBox("Delete redirect?","Visitors to the old address will see “page not found”.","Delete",true))return;const {error}=await S.sb.from("cms_redirects").delete().eq("id",b.dataset.rm);if(error)return fail(error);await loadCms();drawRedirects(B);});}
+
+function seoEditor(route,nameHint){const x=allRoutes().find(r=>r.route===route)||{route,name:nameHint||route,title:"",desc:""};
+  const cur=clone(value(S.seo[route],{})||{});const s={title:"",description:"",canonical:"",noindex:false,og_title:"",og_description:"",og_image:"",schema:"",...cur};
+  const body=document.createElement("div");
+  body.innerHTML=`<div class="grid2" style="align-items:start"><div>
+    <div class="field"><label class="lbl">Google title</label><input data-k="title" maxlength="90" placeholder="${esc(x.title)}" value="${esc(s.title)}"><div data-c="title"></div></div>
+    <div class="field"><label class="lbl">Meta description</label><textarea data-k="description" rows="3" maxlength="320" placeholder="${esc(x.desc)}">${esc(s.description)}</textarea><div data-c="description"></div></div>
+    <div class="field"><label class="switch"><input type="checkbox" data-k="noindex" ${s.noindex?"checked":""}> Hide this page from Google (noindex)</label><div class="help">Also removes it from the sitemap. Use for thank-you or campaign pages.</div></div>
+    <details class="grp" style="margin-bottom:12px"><summary>Social sharing (WhatsApp, Facebook, LinkedIn)</summary><div class="gbody">
+      <div class="field"><label class="lbl">Share title</label><input data-k="og_title" placeholder="Same as Google title" value="${esc(s.og_title)}"></div>
+      <div class="field"><label class="lbl">Share description</label><textarea data-k="og_description" rows="2" placeholder="Same as meta description">${esc(s.og_description)}</textarea></div>
+      <div class="field"><label class="lbl">Share image (1200 × 630)</label><div id="ogi"></div></div></div></details>
+    <details class="grp"><summary>Advanced</summary><div class="gbody">
+      <div class="field"><label class="lbl">Canonical link</label><input data-k="canonical" placeholder="${esc(SITE+(route==="/"?"/":route))}" value="${esc(s.canonical)}"><div class="help">Leave empty unless this content officially lives at another address.</div></div>
+      <div class="field"><label class="lbl">Extra structured data (JSON-LD)</label><textarea data-k="schema" rows="6" style="font:12px ui-monospace,monospace" placeholder='{"@context":"https://schema.org","@type":"FAQPage",…}'>${esc(s.schema)}</textarea><div data-c="schema" class="help"></div></div></div></details>
+  </div><div><h3 style="margin-bottom:8px">Google preview</h3><div id="sp"></div><h3 style="margin:18px 0 8px">Share preview</h3><div id="op"></div></div></div>`;
+  const draw=()=>{const T=s.title||x.title,D=s.description||x.desc||"";$("#sp",body).innerHTML=serp(route,T,D);
+    $("[data-c=title]",body).innerHTML=`<div class="meter"><i style="width:${Math.min(100,T.length/60*100)}%;background:${T.length>60?"var(--bad)":T.length<30?"var(--warn)":"var(--ok)"}"></i></div>${counter(T.length,30,60)}${s.title?"":' <span class="tiny">(using the default)</span>'}`;
+    $("[data-c=description]",body).innerHTML=`<div class="meter"><i style="width:${Math.min(100,D.length/160*100)}%;background:${D.length>160?"var(--bad)":D.length<70?"var(--warn)":"var(--ok)"}"></i></div>${counter(D.length,70,160)}`;
+    const img=s.og_image||value(S.settings.default_og_image,S.schema.settings.default_og_image);
+    $("#op",body).innerHTML=`<div class="og"><img src="${esc(imgSrc(img))}" alt=""><div class="ob"><span class="d">avanyahealthcare.com</span><b>${esc(s.og_title||T)}</b><span>${esc((s.og_description||D).slice(0,110))}</span></div></div>`;
+    let ok=true;if(s.schema.trim()){try{JSON.parse(s.schema);}catch(e){ok=false;}}$("[data-c=schema]",body).innerHTML=s.schema.trim()?(ok?'<span style="color:var(--ok)">Valid JSON</span> · <a href="https://validator.schema.org/" target="_blank" rel="noopener">Check on schema.org ↗</a>':'<span style="color:var(--bad)">Not valid JSON yet. It won’t be added until fixed.</span>'):"Optional. Pages already include clinic, physician and breadcrumb schema.";};
+  $$("[data-k]",body).forEach(i=>i.oninput=i.onchange=()=>{s[i.dataset.k]=i.type==="checkbox"?i.checked:i.value;draw();});
+  $("#ogi",body).append(imgControl(s.og_image,u=>{s.og_image=u;draw();},{def:""}));draw();
+  const cleaned=()=>Object.fromEntries(Object.entries(s).filter(([,v])=>v!==""&&v!==false));
+  openModal({title:"SEO: "+x.name,body,wide:true,actions:[
+    {label:"Cancel",onClick:closeModal},
+    {label:"Save draft & preview",onClick:async()=>{try{await saveSeo(route,cleaned());window.open(previewUrl(route),"_blank","noopener");toast("Draft saved. Check the browser tab title and page source in the preview.");}catch(e){fail(e);}}},
+    {label:"Save & publish",cls:"btn-primary",onClick:async b=>{b.disabled=true;try{await saveSeo(route,cleaned());await publish([{entity:"seo",key:route}]);closeModal();toast("SEO published.");rerender();}catch(e){b.disabled=false;fail(e);}}}]});}
+
+/* ---------- Settings */
+function settingControl(k){const info=SETTING_INFO[k]||[k,"","text"],row=S.settings[k],def=S.schema.settings[k];const w=document.createElement("div");w.className="field";const v=value(row,def);
+  const st=document.createElement("div");st.className="help saveState";
+  const save=debounce(async val=>{if(k==="phone"&&val&&!/^[6-9]\d{9}$/.test(val)){st.textContent="Enter a 10-digit Indian mobile number.";return;}
+    if(k==="ga4_id"&&val&&!/^G-[A-Z0-9]{4,20}$/.test(val)){st.textContent="Should look like G-XXXXXXXXXX.";return;}
+    if(/_verification$/.test(k)&&val&&!/^[A-Za-z0-9_-]{10,100}$/.test(val)){st.textContent="Paste only the code inside content=\"…\".";return;}
+    st.textContent="Saving draft…";try{await saveSetting(k,val);st.textContent="Draft saved. Publish from “Review & publish”.";const h=$(".fhead",w);h&&(h.outerHTML=head());}catch(e){st.textContent="";fail(e);}},700);
+  const head=()=>`<div class="fhead"><label class="lbl">${esc(info[0])}</label>${isPending(S.settings[k])?'<span class="chg">Not live yet</span>':""}</div>`;
+  if(info[2]==="bool"){w.innerHTML=head()+`<label class="switch"><input type="checkbox" ${v?"checked":""}> ${v?"On":"Off"}</label>`;$("input",w).onchange=e=>{e.target.parentElement.lastChild.textContent=e.target.checked?" On":" Off";save(e.target.checked);};}
+  else if(info[2]==="image"){w.innerHTML=head();w.append(imgControl(v===def?"":v,u=>save(u||def),{def}));}
+  else if(info[2]==="textarea"||info[2]==="code"){w.innerHTML=head()+`<textarea rows="${info[2]==="code"?6:3}" ${info[2]==="code"?'style="font:12px ui-monospace,monospace"':""}>${esc(v)}</textarea>`;$("textarea",w).oninput=e=>save(e.target.value);}
+  else{w.innerHTML=head()+`<input value="${esc(v)}">`;$("input",w).oninput=e=>save(e.target.value.trim());}
+  w.insertAdjacentHTML("beforeend",`<div class="help">${esc(info[1])}</div>`);w.append(st);return w;}
+VIEWS.settings=v=>{const sec=(t,keys,note)=>{const c=document.createElement("div");c.className="card";c.innerHTML=`<h2 style="margin-bottom:${note?6:14}px">${t}</h2>${note?`<p class="muted" style="margin:0 0 14px">${note}</p>`:""}`;keys.forEach(k=>c.append(settingControl(k)));return c;};
+  const wrap=document.createElement("div");wrap.className="sgrid";const colA=document.createElement("div"),colB=document.createElement("div");colA.className=colB.className="scol";
+  colA.append(sec("Contact details",["phone","email","address","address_short","topbar_note"],"Changes here update every page, the footer, buttons, WhatsApp links and Google’s clinic details."));
+  colB.append(sec("Appointments",["in_clinic"]),sec("Social media",["instagram","facebook"]),sec("Blog",["blog_title","blog_intro"]),sec("Advanced",["head_code"],"Search tracking and verification codes are under SEO."));
+  wrap.append(colA,colB);v.append(wrap);};
+
+/* ---------- Media */
+VIEWS.media=async v=>{v.innerHTML="";
+  const z=dropZone(fs=>upload(fs,()=>draw()));v.append(z);const g=document.createElement("div");v.append(g);
+  const draw=async()=>{let list=[];try{list=await listMedia();}catch(e){return fail(e);}
+    g.innerHTML=list.length?`<div class="row" style="margin:22px 0 0"><h2 class="grow" style="font-size:16px">${list.length} file${list.length>1?"s":""}</h2><span class="tiny">“Copy link” to use a file anywhere</span></div><div class="mgrid">${list.map((m,i)=>`<div class="mitem" style="cursor:default">${mediaTile(m)}<div class="row" style="padding:0 10px 10px;gap:6px"><button class="btn btn-sm" data-cp="${i}">Copy link</button>${can("admin","editor")?`<button class="btn btn-sm btn-danger" data-rm="${i}" aria-label="Delete">✕</button>`:""}</div><span class="tiny" style="padding:0 10px 10px">${Math.max(1,Math.round(m.size/1024))} KB · ${esc(ago(m.at))}</span></div>`).join("")}</div>`:'<div class="card empty" style="margin-top:16px">No uploads yet.</div>';
+    $$("[data-cp]",g).forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(list[+b.dataset.cp].url);toast("Link copied.");}catch(e){toast(list[+b.dataset.cp].url);}});
+    $$("[data-rm]",g).forEach(b=>b.onclick=async()=>{const m=list[+b.dataset.rm];if(!await confirmBox("Delete file?","If this file is used on a page, it will stop showing there.","Delete",true))return;const {error}=await S.sb.storage.from("media").remove([m.name]);if(error)return fail(error);await listMedia(true);draw();});};
+  draw();};
+
+/* ---------- Team */
+async function teamApi(body){const r=await fetch("/api/admin-users",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+S.session.access_token},body:JSON.stringify(body)});const j=await r.json().catch(()=>({ok:false,error:"Server error"}));if(!j.ok)throw new Error(j.error||"Something went wrong");return j;}
+const genPass=()=>{const a="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789",s="!@#$%*?";const r=crypto.getRandomValues(new Uint32Array(14));let p=[...r].map(x=>a[x%a.length]).join("");return p.slice(0,6)+s[r[0]%s.length]+p.slice(6,12)+(r[1]%10);};
+const roleSelect=(name,cur)=>`<select name="${name}">${Object.entries(ROLE_INFO).map(([k,[l]])=>`<option value="${k}" ${k===cur?"selected":""}>${l}</option>`).join("")}</select>`;
+const roleHelp=`<div class="help" style="display:grid;gap:4px;margin-top:8px">${Object.values(ROLE_INFO).map(([l,d])=>`<span><b>${l}:</b> ${d}</span>`).join("")}</div>`;
+const passOk=p=>p.length>=10&&/[A-Za-z]/.test(p)&&/\d/.test(p);
+VIEWS.team=async v=>{v.innerHTML=`<div class="row" style="margin-bottom:16px"><p class="muted grow" style="margin:0">Everyone who can sign in to this dashboard. Each person gets their own login, so the history shows who changed what.</p><button class="btn btn-primary" id="addU" type="button">+ Add team member</button></div><div id="ul"><div class="card empty">Loading…</div></div>`;
+  $("#addU",v).onclick=async()=>{const p0=genPass();const d=await ask("Add team member",`<div class="grid2"><div class="field"><label class="lbl">Full name</label><input name="full_name" required></div><div class="field"><label class="lbl">Email</label><input name="email" type="email" required autocomplete="off"></div></div>
+    <div class="field"><label class="lbl">Role</label>${roleSelect("role","editor")}${roleHelp}</div>
+    <div class="field"><label class="switch"><input type="checkbox" name="invite" checked onchange="this.closest('form').querySelector('[data-pw-box]').hidden=this.checked"> Email them an invite to choose their own password</label><div class="help">Sent from the clinic’s email through Resend. The link works once and expires in 1 hour.</div></div>
+    <div class="field" data-pw-box hidden><label class="lbl">Password</label><div class="row" style="flex-wrap:nowrap"><input name="password" value="${esc(p0)}" autocomplete="new-password"><button class="btn btn-sm" type="button" onclick="this.previousElementSibling.value='${esc(genPass())}'">New</button></div><div class="help">Share it privately. They can change it after signing in.</div></div>`,"Create login",
+    x=>!x.full_name.trim()?"Add their name.":!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.email)?"Enter a valid email.":!x.invite&&!passOk(x.password)?"Password: at least 10 characters with letters and numbers.":null);
+    if(!d)return;const body={action:"create",full_name:d.full_name,email:d.email,role:d.role,invite:!!d.invite};if(!d.invite)body.password=d.password;
+    try{const j=await teamApi(body);draw();
+      if(d.invite&&j.emailed){toast("Invite sent to "+d.email);return;}
+      if(d.invite&&!j.emailed){openModal({title:"Login created, but the email didn’t send",body:`<p style="margin-top:0">${esc(d.email)} can sign in, but the invite email failed:</p><div class="note warn">${esc(j.emailError||"Unknown error")}</div><p class="muted">Usually this means the sending domain isn’t verified in Resend yet. Until then, use “Set password” on their row and share the password privately.</p>`,actions:[{label:"OK",cls:"btn-primary",onClick:closeModal}]});return;}
+      openModal({title:"Login details",body:`<p style="margin-top:0">Send these to ${esc(d.full_name||d.email)}:</p><div class="card" style="font-family:ui-monospace,monospace;font-size:13px">Address: ${esc(location.origin)}/admin<br>Email: ${esc(d.email)}<br>Password: ${esc(d.password)}</div><p class="muted">The password isn’t shown again.</p>`,actions:[{label:"Copy",onClick:()=>navigator.clipboard.writeText(`Avanya admin\n${location.origin}/admin\nEmail: ${d.email}\nPassword: ${d.password}`).then(()=>toast("Copied."))},{label:"Done",cls:"btn-primary",onClick:closeModal}]});}catch(e){fail(e);}};
+  const draw=async()=>{let users;try{users=(await teamApi({action:"list"})).users;}catch(e){$("#ul",v).innerHTML=`<div class="card empty">${esc(e.message)}</div>`;return;}
+    $("#ul",v).innerHTML=`<table class="tbl"><thead><tr><th>Person</th><th>Role</th><th class="hide-m">Last sign-in</th><th></th></tr></thead><tbody>${users.map(u=>`<tr><td><div class="person"><span class="avatar sm">${esc((u.full_name||u.email).slice(0,1))}</span><div><b>${esc(u.full_name||u.email)}</b><div class="tiny">${esc(u.email)}${u.user_id===S.session.user.id?" · you":""}</div>${u.active?"":'<span class="pill p-off">Deactivated</span>'}</div></div></td>
+      <td><select data-role="${u.user_id}" aria-label="Role for ${esc(u.email)}" style="max-width:180px">${Object.entries(ROLE_INFO).map(([k,[l]])=>`<option value="${k}" ${k===u.role?"selected":""}>${l}</option>`).join("")}</select></td>
+      <td class="hide-m"><span class="tiny">${u.last_sign_in_at?esc(ago(u.last_sign_in_at)):"Never"}</span></td>
+      <td style="text-align:right;white-space:nowrap"><button class="btn btn-sm" data-rl="${u.user_id}" title="Email a reset link">Email reset link</button> <button class="btn btn-sm" data-pw="${u.user_id}">Set password</button> ${u.user_id===S.session.user.id?"":`<button class="btn btn-sm" data-act="${u.user_id}" data-on="${u.active?0:1}">${u.active?"Deactivate":"Reactivate"}</button> <button class="btn btn-sm btn-danger" data-del="${u.user_id}" aria-label="Delete">✕</button>`}</td></tr>`).join("")}</tbody></table>
+      <div class="card" style="margin-top:16px">${roleHelp}</div>`;
+    const U=id=>users.find(u=>u.user_id===id);
+    $$("[data-role]",v).forEach(s=>s.onchange=async()=>{try{await teamApi({action:"update",user_id:s.dataset.role,role:s.value});toast("Role updated.");}catch(e){fail(e);draw();}});
+    $$("[data-rl]",v).forEach(b=>b.onclick=async()=>{const u=U(b.dataset.rl);b.disabled=true;try{await teamApi({action:"send-reset",user_id:u.user_id});toast("Reset link sent to "+u.email);}catch(e){fail(e);}b.disabled=false;});
+    $$("[data-pw]",v).forEach(b=>b.onclick=async()=>{const u=U(b.dataset.pw);const d=await ask("New password for "+u.email,`<div class="field"><input name="password" value="${esc(genPass())}" autocomplete="new-password"></div><div class="help">Share it privately. They can change it after signing in.</div>`,"Set password",x=>passOk(x.password)?null:"At least 10 characters with letters and numbers.");
+      if(!d)return;try{await teamApi({action:"password",user_id:u.user_id,password:d.password});toast("Password changed.");}catch(e){fail(e);}});
+    $$("[data-act]",v).forEach(b=>b.onclick=async()=>{const on=b.dataset.on==="1";try{await teamApi({action:"update",user_id:b.dataset.act,active:on});toast(on?"Reactivated.":"Deactivated. They can’t sign in any more.");draw();}catch(e){fail(e);}});
+    $$("[data-del]",v).forEach(b=>b.onclick=async()=>{const u=U(b.dataset.del);if(!await confirmBox("Delete login?",`${esc(u.email)} will be removed permanently. Their past changes stay in History.`,"Delete",true))return;try{await teamApi({action:"delete",user_id:u.user_id});toast("Deleted.");draw();}catch(e){fail(e);}});};
+  draw();};
+
+/* ---------- History */
+function entityLabel(r){if(r.entity==="field"){const [p,...k]=r.entity_key.split("|");const key=k.join("|");if(p==="collections")return (COLL[key]||{}).label||key;if(p==="images")return "Photo: "+((S.schema.images.find(i=>i.key===key)||{}).label||key);const f=fieldDef(r.entity_key);return (f?f.label:key)+" · "+((S.schema.pages.find(x=>x.id===p)||{}).name||p);}
+  if(r.entity==="seo")return "SEO for "+r.entity_key;if(r.entity==="setting")return (SETTING_INFO[r.entity_key]||[r.entity_key])[0];if(r.entity==="page"){const p=S.pages.find(x=>x.id===r.entity_key);return p?((p.type==="post"?"Post: ":"Page: ")+((p.published||p.draft||{}).title||p.slug)):"Deleted page";}return r.entity_key;}
+VIEWS.activity=async v=>{v.innerHTML=`<p class="muted" style="margin:0 0 14px">Every publish is recorded. “Restore” puts an older version back into the draft so you can preview it and publish again.</p><div id="al"><div class="card empty">Loading…</div></div>`;
+  const {data,error}=await S.sb.from("cms_revisions").select("*").order("created_at",{ascending:false}).limit(300);if(error)return fail(error);
+  const A={publish:["Published","p-live"],unpublish:["Unpublished","p-off"],"restore-to-draft":["Restored to draft","p-draft"]};
+  $("#al",v).innerHTML=data.length?data.map(r=>`<details class="li"><summary><span class="pill ${(A[r.action]||[,""])[1]}">${esc((A[r.action]||[r.action])[0])}</span><span class="t">${esc(entityLabel(r))}</span><span class="tiny">${esc(r.user_email||"")} · ${esc(fmtDate(r.created_at))}</span></summary><div class="lbody">${r.action==="publish"?`<div class="diff"><div class="b"><b>Before</b><br>${r.before===null?'<i style="opacity:.7">Original website content</i>':showVal(r.before,r.entity_key.startsWith("collections|")?"list":"")}</div><div class="a"><b>After</b><br>${showVal(r.after,r.entity_key.startsWith("collections|")?"list":"")}</div></div>`:""}
+    ${r.after!==null&&r.action!=="unpublish"&&canPublish(r.entity==="page"?"page":r.entity,r.entity_key)?`<div class="row" style="margin-top:10px">${r.action==="publish"&&(r.before!==null||r.entity!=="page")?`<button class="btn btn-sm" data-undo="${r.id}">${r.before===null?"Go back to the original":"Restore the “Before” version"}</button>`:""}<button class="btn btn-sm" data-rs="${r.id}">Restore this version</button></div>`:""}</div></details>`).join(""):'<div class="card empty">Nothing published yet.</div>';
+  $$("[data-rs]",v).forEach(b=>b.onclick=async()=>{try{const {error}=await S.sb.rpc("cms_restore",{p_revision:+b.dataset.rs});if(error)throw error;await loadCms();toast("Restored into draft. Review and publish to make it live.");go("activity");}catch(e){fail(e);}});
+  $$("[data-undo]",v).forEach(b=>b.onclick=async()=>{const r=data.find(x=>x.id===+b.dataset.undo);try{if(r.entity==="field"){const [p,...k]=r.entity_key.split("|");await saveField(p,k.join("|"),r.before??defaultFor(p,k.join("|")));}else if(r.entity==="seo")await saveSeo(r.entity_key,r.before??{});else if(r.entity==="setting")await saveSetting(r.entity_key,r.before??S.schema.settings[r.entity_key]??"");
+      else{const {error}=await S.sb.from("cms_pages").update({draft:r.before,...stamp()}).eq("id",r.entity_key);if(error)throw error;await loadCms();}toast("Older version restored into draft. Review and publish to make it live.");}catch(e){fail(e);}});};
+
+/* ---------- Patient requests (from v017) */
+const T={appointments:{label:"Appointments",statuses:["new","contacted","confirmed","completed","cancelled"]},callbacks:{label:"Callbacks",statuses:["new","contacted","booked","closed"]},enquiries:{label:"Messages",statuses:["new","contacted","closed"]}};
+let rq={table:"appointments",rows:{appointments:[],callbacks:[],enquiries:[]}};
+VIEWS.requests=async v=>{v.innerHTML=`<p class="muted" style="margin:0 0 6px">Newest first. Update the status as you follow up.</p><div class="tabs" id="rqTabs"></div><div class="tools"><input id="q" placeholder="Search name, phone or reference"><select id="fStatus"></select><button class="btn" id="exportBtn" type="button">Export CSV</button><button class="btn" id="refreshBtn" type="button">Refresh</button></div><div class="list" id="list"><div class="card empty">Loading…</div></div>`;
+  const load=async()=>{for(const t of Object.keys(T)){const {data,error}=await S.sb.from(t).select("*").order("created_at",{ascending:false}).limit(500);if(error)fail(error);rq.rows[t]=data||[];}tabs();draw();};
+  const tabs=()=>{$("#rqTabs").innerHTML=Object.entries(T).map(([k,x])=>{const n=rq.rows[k].filter(r=>r.status==="new").length;return `<button class="tab" data-t="${k}" aria-pressed="${k===rq.table}">${x.label}${n?`<b>${n}</b>`:""}</button>`;}).join("");
+    $$("#rqTabs .tab").forEach(b=>b.onclick=()=>{rq.table=b.dataset.t;$("#fStatus").value="";tabs();draw();});
+    const cur=$("#fStatus").value;$("#fStatus").innerHTML=`<option value="">All statuses</option>`+T[rq.table].statuses.map(s=>`<option ${s===cur?"selected":""}>${s}</option>`).join("");};
+  const filtered=()=>{const q=$("#q").value.trim().toLowerCase(),st=$("#fStatus").value;return rq.rows[rq.table].filter(r=>(!st||r.status===st)&&(!q||[r.patient_name,r.name,r.phone,r.ref].join(" ").toLowerCase().includes(q)));};
+  const draw=()=>{const list=filtered(),table=rq.table;if(!list.length){$("#list").innerHTML=`<div class="card empty">Nothing here yet.</div>`;return;}
+    $("#list").innerHTML=list.map(r=>{const nm=r.patient_name||r.name;let mid="";
+      if(table==="appointments")mid=`<div><b>${esc(r.concern)}</b><div class="muted">${esc(r.visit_type||"")} · ${esc(r.consult_mode||"")}${r.age!=null?` · ${esc(r.age)} yrs`:""}</div><div class="muted">Preferred: ${r.preferred_date?new Date(r.preferred_date).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"}):"-"}, ${esc(r.preferred_time||"")}</div>${r.notes?`<details class="pn"><summary>Patient notes</summary><p>${esc(r.notes)}</p></details>`:""}</div>`;
+      if(table==="callbacks")mid=`<div><b>${esc(r.concern||"Health check")}</b>${r.quiz_summary?`<details class="pn"><summary>Health check answers</summary><p>${esc(r.quiz_summary)}</p></details>`:""}</div>`;
+      if(table==="enquiries")mid=`<div>${r.message?`<p style="margin:0">${esc(r.message)}</p>`:`<span class="muted">No message</span>`}</div>`;
+      return `<article class="card item s-${esc(r.status)}"><div class="who"><b>${esc(nm)}</b><div class="muted">${esc(r.ref)} · ${fmtDate(r.created_at)}</div><div style="margin-top:6px"><span class="pill st-${esc(r.status)}">${esc(r.status)}</span></div></div>${mid}
+        <div><label class="muted">Internal notes</label><textarea rows="2" data-id="${esc(r.id)}" class="notes">${esc(r.internal_notes||"")}</textarea></div>
+        <div class="acts"><a class="btn btn-primary" href="tel:+91${esc(r.phone)}">Call ${esc(r.phone)}</a><a class="btn" href="https://wa.me/91${esc(r.phone)}" target="_blank" rel="noopener">WhatsApp</a>
+        <select data-id="${esc(r.id)}" class="st">${T[table].statuses.map(s=>`<option ${s===r.status?"selected":""}>${s}</option>`).join("")}</select></div></article>`;}).join("");
+    $$("select.st").forEach(s=>s.onchange=()=>upd(s.dataset.id,{status:s.value}));$$("textarea.notes").forEach(t=>t.onchange=()=>upd(t.dataset.id,{internal_notes:t.value}));};
+  const upd=async(id,patch)=>{const {error}=await S.sb.from(rq.table).update(patch).eq("id",id);if(error)return fail(error);Object.assign(rq.rows[rq.table].find(x=>x.id===id),patch);tabs();draw();toast("Saved.");};
+  $("#q").oninput=draw;$("#fStatus").onchange=draw;$("#refreshBtn").onclick=load;
+  $("#exportBtn").onclick=()=>{const list=filtered();if(!list.length)return;const keys=Object.keys(list[0]).filter(k=>!["ip","user_agent","quiz_answers"].includes(k));
+    const csv=[keys.join(",")].concat(list.map(r=>keys.map(k=>`"${String(r[k]??"").replace(/"/g,'""')}"`).join(","))).join("\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=`avanya-${rq.table}-${new Date().toISOString().slice(0,10)}.csv`;a.click();};
+  await load();};
+
+/* ============================================================ auth & boot */
+async function init(){
+  try{const cfg=await (await fetch("/api/config")).json();if(!cfg.url||!cfg.anonKey)throw new Error("Supabase is not configured on the server yet.");
+    S.sb=window.supabase.createClient(cfg.url,cfg.anonKey);}catch(e){showLogin();$("#loginMsg").textContent=e.message;return;}
+  S.sb.auth.onAuthStateChange((ev,s)=>{if(ev==="PASSWORD_RECOVERY"){showReset();return;}if(s)S.session=s;if(ev==="SIGNED_OUT"){S.session=null;}});
+  const {data:{session}}=await S.sb.auth.getSession();
+  const rec=location.hash.match(/^#recover=([A-Za-z0-9_-]{10,})/);
+  if(rec){history.replaceState(null,"",location.pathname);showLogin();$("#loginMsg").textContent="Checking your link…";
+    const {data,error}=await S.sb.auth.verifyOtp({token_hash:rec[1],type:"recovery"});
+    if(error||!data||!data.session){$("#loginMsg").textContent="This link has expired or was already used. Enter your email and click “Forgot password?” to get a new one.";return;}
+    S.session=data.session;$("#loginMsg").textContent="";S.recovering=true;return showReset();}
+  if(location.hash.includes("type=recovery"))return showReset();
+  session?showApp(session):showLogin();}
+function showLogin(){$("#authWrap").hidden=false;$("#loginView").hidden=false;$("#resetView").hidden=true;$("#shell").hidden=true;}
+function showReset(){$("#authWrap").hidden=false;$("#resetView").hidden=false;$("#loginView").hidden=true;$("#shell").hidden=true;}
+$("#loginForm").addEventListener("submit",async e=>{e.preventDefault();if(!S.sb)return;const email=$("#email").value.trim(),password=$("#password").value;
+  $("#loginMsg").textContent="Signing in…";$("#loginBtn").disabled=true;const {data,error}=await S.sb.auth.signInWithPassword({email,password});$("#loginBtn").disabled=false;
+  if(error){$("#loginMsg").textContent=error.message==="Invalid login credentials"?"Wrong email or password.":error.message;return;}$("#loginMsg").textContent="";showApp(data.session);});
+$("#forgotBtn").addEventListener("click",async()=>{const email=$("#email").value.trim();if(!email){$("#loginMsg").textContent="Enter your email first, then click Forgot password.";return;}
+  $("#forgotBtn").disabled=true;$("#loginMsg").textContent="Sending…";
+  try{const r=await fetch("/api/password-reset",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email})});const j=await r.json().catch(()=>({}));
+    $("#loginMsg").textContent=j.ok?"If this email belongs to a team member, a reset link is on its way. Check your inbox (and spam).":(j.error||"Couldn’t send the email. Try again in a minute.");}
+  catch(e){$("#loginMsg").textContent="Couldn’t send the email. Check your connection.";}
+  $("#forgotBtn").disabled=false;});
+$("#resetForm").addEventListener("submit",async e=>{e.preventDefault();const a=$("#newPass").value,b=$("#newPass2").value;
+  if(a!==b){$("#resetMsg").textContent="Passwords don’t match.";return;}if(!passOk(a)){$("#resetMsg").textContent="Use at least 10 characters with letters and numbers.";return;}
+  const {error}=await S.sb.auth.updateUser({password:a});if(error){$("#resetMsg").textContent=error.message;return;}
+  history.replaceState(null,"",location.pathname);toast("Password saved.");const {data:{session}}=await S.sb.auth.getSession();session?showApp(session):showLogin();});
+$("#resetCancel").addEventListener("click",()=>{history.replaceState(null,"",location.pathname);S.session?showApp(S.session):showLogin();});
+async function showApp(session){S.session=session;$("#authWrap").hidden=true;$("#loginView").hidden=true;$("#resetView").hidden=true;
+  const {data:role,error}=await S.sb.rpc("my_role");
+  if(error||!role){showLogin();$("#loginMsg").innerHTML=error&&/my_role/.test(error.message)?"The CMS database update hasn’t been run yet (supabase/cms.sql).":"This account doesn’t have dashboard access. Ask an admin to add you.";await S.sb.auth.signOut();return;}
+  S.role=role;$("#shell").hidden=false;
+  const items=NAV.filter(n=>n[2].includes(role));let lastSec="";const navHtml=items.map(([k,l,,ic,sec])=>`${sec&&sec!==lastSec?(lastSec=sec,`<div class="navsec">${sec}</div>`):""}<button type="button" class="nav" data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${esc(l)}</button>`).join("");
+  $("#nav").innerHTML=navHtml;$("#mnav").innerHTML=navHtml.replace(/<div class="navsec">.*?<\/div>/g,"");$$(".nav[data-v]").forEach(b=>b.onclick=()=>go(b.dataset.v));
+  const nm=(session.user.user_metadata&&session.user.user_metadata.full_name)||session.user.email.split("@")[0];S.name=nm;
+  $("#me").innerHTML=`<div class="who"><span class="avatar">${esc(nm.slice(0,1))}</span><div><b title="${esc(session.user.email)}">${esc(session.user.email)}</b><span>${esc(ROLE_INFO[role][0])}</span></div></div><div class="row"><button class="btn btn-sm" id="chg" type="button">Password</button><button class="btn btn-sm" id="out" type="button">Sign out</button></div>`;
+  $("#chg").onclick=showReset;$("#out").onclick=async()=>{await S.sb.auth.signOut();location.hash="";location.reload();};
+  try{S.schema=await (await fetch("/api/cms-schema")).json();}catch(e){fail(new Error("Couldn’t load the page list."));}
+  if(can("admin","editor","seo")){try{await loadCms();}catch(e){fail(e);}}else $("#pubBar").hidden=true;
+  const [n,...a]=location.hash.slice(1).split("/");go(n||items[0][0],a.join("/")||undefined);}
+init();
+</script>
+</body>
+</html>

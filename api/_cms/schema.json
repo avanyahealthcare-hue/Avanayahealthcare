@@ -1,0 +1,2032 @@
+{
+ "pages": [
+  {
+   "id": "home",
+   "name": "Home",
+   "route": "/",
+   "title": "Avanya Healthcare | Diabetes, Thyroid & Hormone Specialist in Mohali",
+   "description": "Dr. Akanksha Gautam, Consultant Endocrinologist (DM, PGI Chandigarh). Diabetes, thyroid, PCOD and hormone care in Mohali. Book an online consultation."
+  },
+  {
+   "id": "about",
+   "name": "About",
+   "route": "/about",
+   "title": "About Dr. Akanksha Gautam | Avanya Healthcare",
+   "description": "Meet Dr. Akanksha Gautam: MBBS, MD Medicine, DM Endocrinology (PGIMER), Consultant Endocrinologist at Livasa Hospital Mohali, with multiple research publications."
+  },
+  {
+   "id": "conditions",
+   "name": "Conditions",
+   "route": "/conditions",
+   "title": "Conditions We Treat | Avanya Healthcare",
+   "description": "Diabetes, thyroid disorders, PCOD, obesity, osteoporosis, short stature, puberty, adrenal and pituitary disorders treated by Dr. Akanksha Gautam in Mohali."
+  },
+  {
+   "id": "services",
+   "name": "Services",
+   "route": "/services",
+   "title": "Services | Avanya Healthcare",
+   "description": "Expert endocrinology advice, dietary counselling, sample collection at home and in-clinic, ECG, diabetic foot care and fundus examination."
+  },
+  {
+   "id": "videos",
+   "name": "Videos",
+   "route": "/videos",
+   "title": "Health Videos by Dr. Akanksha Gautam | Avanya Healthcare",
+   "description": "Short, practical videos by endocrinologist Dr. Akanksha Gautam on diabetes, blood glucose, food labels, festivals, children’s health and lifestyle. In English and Hindi."
+  },
+  {
+   "id": "check",
+   "name": "Health check",
+   "route": "/health-check",
+   "title": "1-Minute Hormone Health Check | Avanya Healthcare",
+   "description": "Take a free 1-minute hormone health check and see which glucose, thyroid or hormone checks may be worth discussing with an endocrinologist."
+  },
+  {
+   "id": "gallery",
+   "name": "Gallery",
+   "route": "/gallery",
+   "title": "Gallery | Avanya Healthcare",
+   "description": "Photos of Avanya Healthcare and Dr. Akanksha Gautam, endocrinologist in Mohali."
+  },
+  {
+   "id": "contact",
+   "name": "Contact",
+   "route": "/contact",
+   "title": "Contact | Avanya Healthcare, Mohali",
+   "description": "Contact Avanya Healthcare, SCO 421, South Ex 2, TDI City, Sector 117, Mohali. Call or WhatsApp 62838 53567."
+  },
+  {
+   "id": "book",
+   "name": "Book appointment",
+   "route": "/book-appointment",
+   "title": "Book an Appointment | Avanya Healthcare",
+   "description": "Request an online consultation with endocrinologist Dr. Akanksha Gautam in under a minute."
+  },
+  {
+   "id": "privacy",
+   "name": "Privacy Policy",
+   "route": "/privacy-policy",
+   "title": "Privacy Policy | Avanya Healthcare",
+   "description": "How Avanya Healthcare collects, uses and protects the personal and health information you share through this website."
+  }
+ ],
+ "fields": [
+  {
+   "page": "home",
+   "key": "fact1.value",
+   "label": "Key fact 1: big text",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "10 years"
+  },
+  {
+   "page": "home",
+   "key": "fact1.label",
+   "label": "Key fact 1: small text",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "practising endocrinology"
+  },
+  {
+   "page": "home",
+   "key": "fact2.value",
+   "label": "Key fact 2: big text",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "PGI trained"
+  },
+  {
+   "page": "home",
+   "key": "fact2.label",
+   "label": "Key fact 2: small text",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "DM Endocrinology, Chandigarh"
+  },
+  {
+   "page": "home",
+   "key": "fact3.value",
+   "label": "Key fact 3: big text",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Multiple"
+  },
+  {
+   "page": "home",
+   "key": "fact3.label",
+   "label": "Key fact 3: small text",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "research publications"
+  },
+  {
+   "page": "home",
+   "key": "doctor.badge_title",
+   "label": "Photo badge: title",
+   "kind": "text",
+   "group": "Dr. Akanksha Gautam",
+   "default": "Consultant Endocrinologist"
+  },
+  {
+   "page": "home",
+   "key": "doctor.badge_text",
+   "label": "Photo badge: text",
+   "kind": "text",
+   "group": "Dr. Akanksha Gautam",
+   "default": "Livasa Hospital, Mohali"
+  },
+  {
+   "page": "home",
+   "key": "chip_a.title",
+   "label": "Floating card (Dr. Akanksha Gautam): title",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Dr. Akanksha Gautam"
+  },
+  {
+   "page": "home",
+   "key": "chip_a.text",
+   "label": "Floating card (Dr. Akanksha Gautam): text",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "DM Endocrinology, PGI"
+  },
+  {
+   "page": "home",
+   "key": "chip_c.title",
+   "label": "Floating card (Loved by families): title",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Loved by families"
+  },
+  {
+   "page": "home",
+   "key": "chip_c.text",
+   "label": "Floating card (Loved by families): text",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Mohali, Kharar, Chandigarh"
+  },
+  {
+   "page": "home",
+   "key": "chip_b.title",
+   "label": "Status card: title",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Online consultations"
+  },
+  {
+   "page": "home",
+   "key": "chip_b.text",
+   "label": "Status card: text",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Book from anywhere"
+  },
+  {
+   "page": "about",
+   "key": "expertise",
+   "label": "Areas of expertise",
+   "kind": "tags",
+   "group": "Her story",
+   "default": [
+    "Diabetes in adults and children",
+    "Thyroid disorders",
+    "PCOD",
+    "Sexual dysfunction",
+    "Short stature",
+    "Puberty disorders",
+    "Adrenal diseases",
+    "Pituitary diseases",
+    "Calcium disorders",
+    "Osteoporosis"
+   ]
+  },
+  {
+   "page": "about",
+   "key": "memberships",
+   "label": "Memberships",
+   "kind": "tags",
+   "group": "Training and career",
+   "default": [
+    "Endocrine Society (USA)",
+    "European Society of Endocrinology",
+    "Indian Society of Bone and Mineral Research"
+   ]
+  },
+  {
+   "page": "about",
+   "key": "training",
+   "label": "Training and career",
+   "kind": "timeline",
+   "group": "Training and career",
+   "default": [
+    {
+     "year": "2011",
+     "title": "MBBS",
+     "place": "Government Medical College and Hospital, Chandigarh"
+    },
+    {
+     "year": "2015",
+     "title": "MD Medicine",
+     "place": "IGMC Shimla"
+    },
+    {
+     "year": "Residency",
+     "title": "Senior Resident",
+     "place": "GMCH Chandigarh, AIIMS New Delhi, Safdarjung Hospital"
+    },
+    {
+     "year": "DM",
+     "title": "DM Endocrinology",
+     "place": "PGIMER, Chandigarh"
+    }
+   ]
+  },
+  {
+   "page": "about",
+   "key": "work",
+   "label": "Work experience",
+   "kind": "timeline",
+   "group": "Training and career",
+   "default": [
+    {
+     "year": "2022",
+     "title": "Consultant Endocrinologist",
+     "place": "Gini Health, Sector 69, Mohali (July 2022 to December 2022)"
+    },
+    {
+     "year": "2023",
+     "title": "Consultant Endocrinologist",
+     "place": "Neelam Hospital, Rajpura (January 2023 to August 2023)"
+    },
+    {
+     "year": "Present",
+     "title": "Consultant Endocrinologist",
+     "place": "Livasa Hospital, Mohali (September 2023 to present)"
+    }
+   ]
+  },
+  {
+   "page": "home",
+   "key": "t01",
+   "label": "Page heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Expert care for diabetes, thyroid and hormones"
+  },
+  {
+   "page": "home",
+   "key": "t02",
+   "label": "Intro text",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "Dr. Akanksha Gautam, DM Endocrinology from PGI Chandigarh, brings advanced, affordable treatment to the Tricity, with the time to listen to you."
+  },
+  {
+   "page": "home",
+   "key": "t03",
+   "label": "Small label above heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Our philosophy"
+  },
+  {
+   "page": "home",
+   "key": "t04",
+   "label": "Statement",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "Every patient deserves to be heard, understood and cared for. That is where good treatment begins."
+  },
+  {
+   "page": "home",
+   "key": "t05",
+   "label": "Small label above heading",
+   "kind": "text",
+   "group": "Breathe with us",
+   "default": "Take a calm minute"
+  },
+  {
+   "page": "home",
+   "key": "t06",
+   "label": "Section heading",
+   "kind": "text",
+   "group": "Breathe with us",
+   "default": "Breathe with us"
+  },
+  {
+   "page": "home",
+   "key": "t07",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Breathe with us",
+   "default": "Stress hormones like cortisol can push blood glucose and blood pressure up. A minute of slow breathing helps your body settle. Just follow the circle."
+  },
+  {
+   "page": "home",
+   "key": "t08",
+   "label": "Small label above heading",
+   "kind": "text",
+   "group": "How are you feeling today?",
+   "default": "1-minute health check"
+  },
+  {
+   "page": "home",
+   "key": "t09",
+   "label": "Section heading",
+   "kind": "text",
+   "group": "How are you feeling today?",
+   "default": "How are you feeling today?"
+  },
+  {
+   "page": "home",
+   "key": "t10",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "How are you feeling today?",
+   "default": "Five quick questions show which hormone checks may be worth discussing with Dr. Akanksha."
+  },
+  {
+   "page": "home",
+   "key": "t11",
+   "label": "Small label above heading",
+   "kind": "text",
+   "group": "What brings you to us?",
+   "default": "What we treat"
+  },
+  {
+   "page": "home",
+   "key": "t12",
+   "label": "Section heading",
+   "kind": "text",
+   "group": "What brings you to us?",
+   "default": "What brings you to us?"
+  },
+  {
+   "page": "home",
+   "key": "t13",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "What brings you to us?",
+   "default": "Pick a concern to see the signs worth watching and how Dr. Akanksha helps."
+  },
+  {
+   "page": "home",
+   "key": "t14",
+   "label": "Small label above heading",
+   "kind": "text",
+   "group": "See how breakfast moves your glucose",
+   "default": "Try it yourself"
+  },
+  {
+   "page": "home",
+   "key": "t15",
+   "label": "Section heading",
+   "kind": "text",
+   "group": "See how breakfast moves your glucose",
+   "default": "See how breakfast moves your glucose"
+  },
+  {
+   "page": "home",
+   "key": "t16",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "See how breakfast moves your glucose",
+   "default": "Pick a breakfast and a habit, then watch the glucose monitor respond. Small choices make a big difference."
+  },
+  {
+   "page": "home",
+   "key": "t17",
+   "label": "Small label above heading",
+   "kind": "text",
+   "group": "Dr. Akanksha Gautam",
+   "default": "Meet your doctor"
+  },
+  {
+   "page": "home",
+   "key": "t18",
+   "label": "Section heading",
+   "kind": "text",
+   "group": "Dr. Akanksha Gautam",
+   "default": "Dr. Akanksha Gautam"
+  },
+  {
+   "page": "home",
+   "key": "t19",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Dr. Akanksha Gautam",
+   "default": "MBBS, MD Medicine, DM Endocrinology (PGI Chandigarh)"
+  },
+  {
+   "page": "home",
+   "key": "t20",
+   "label": "Quote",
+   "kind": "textarea",
+   "group": "Dr. Akanksha Gautam",
+   "default": "“Good communication is the most important part of a doctor’s job. Listening to patients is the key to a personalised plan.”"
+  },
+  {
+   "page": "home",
+   "key": "t21",
+   "label": "Small label above heading",
+   "kind": "text",
+   "group": "From booking to feeling better, in four steps",
+   "default": "Your visit"
+  },
+  {
+   "page": "home",
+   "key": "t22",
+   "label": "Section heading",
+   "kind": "text",
+   "group": "From booking to feeling better, in four steps",
+   "default": "From booking to feeling better, in four steps"
+  },
+  {
+   "page": "home",
+   "key": "t23",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "From booking to feeling better, in four steps",
+   "default": "Request a consultation"
+  },
+  {
+   "page": "home",
+   "key": "t24",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "From booking to feeling better, in four steps",
+   "default": "Book online, call, or WhatsApp us. The clinic confirms your time."
+  },
+  {
+   "page": "home",
+   "key": "t25",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "From booking to feeling better, in four steps",
+   "default": "Unhurried checkup"
+  },
+  {
+   "page": "home",
+   "key": "t26",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "From booking to feeling better, in four steps",
+   "default": "Dr. Akanksha takes your full history and examines you. Bring old reports."
+  },
+  {
+   "page": "home",
+   "key": "t27",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "From booking to feeling better, in four steps",
+   "default": "Your personal plan"
+  },
+  {
+   "page": "home",
+   "key": "t28",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "From booking to feeling better, in four steps",
+   "default": "Medicines, tests and a diet plan built around your routine."
+  },
+  {
+   "page": "home",
+   "key": "t29",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "From booking to feeling better, in four steps",
+   "default": "Tests made easy"
+  },
+  {
+   "page": "home",
+   "key": "t30",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "From booking to feeling better, in four steps",
+   "default": "Sample collection at home or in the clinic, with clear follow-up on every report."
+  },
+  {
+   "page": "home",
+   "key": "t31",
+   "label": "Section heading",
+   "kind": "text",
+   "group": "Everything your treatment needs, in one visit",
+   "default": "Everything your treatment needs, in one visit"
+  },
+  {
+   "page": "home",
+   "key": "t32",
+   "label": "Small label above heading",
+   "kind": "text",
+   "group": "A calm, modern space designed around you",
+   "default": "The centre"
+  },
+  {
+   "page": "home",
+   "key": "t33",
+   "label": "Section heading",
+   "kind": "text",
+   "group": "A calm, modern space designed around you",
+   "default": "A calm, modern space designed around you"
+  },
+  {
+   "page": "home",
+   "key": "t34",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "A calm, modern space designed around you",
+   "default": "From the reception to our in-house pharmacy, every detail is there to make your visit easy."
+  },
+  {
+   "page": "home",
+   "key": "t35",
+   "label": "Small label above heading",
+   "kind": "text",
+   "group": "Short videos, clear answers",
+   "default": "Learn with Dr. Akanksha"
+  },
+  {
+   "page": "home",
+   "key": "t36",
+   "label": "Section heading",
+   "kind": "text",
+   "group": "Short videos, clear answers",
+   "default": "Short videos, clear answers"
+  },
+  {
+   "page": "home",
+   "key": "t37",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Short videos, clear answers",
+   "default": "Food labels, festival fasting, kids’ screen time, glucose and more. Practical advice in under two minutes, in English and Hindi."
+  },
+  {
+   "page": "home",
+   "key": "t38",
+   "label": "Small label above heading",
+   "kind": "text",
+   "group": "Trusted by families across the Tricity",
+   "default": "Patient stories"
+  },
+  {
+   "page": "home",
+   "key": "t39",
+   "label": "Section heading",
+   "kind": "text",
+   "group": "Trusted by families across the Tricity",
+   "default": "Trusted by families across the Tricity"
+  },
+  {
+   "page": "home",
+   "key": "t40",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Trusted by families across the Tricity",
+   "default": "Real words from our patients’ Google reviews. Hover to pause."
+  },
+  {
+   "page": "about",
+   "key": "t01",
+   "label": "Page heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Compassion, dedication and expertise"
+  },
+  {
+   "page": "about",
+   "key": "t02",
+   "label": "Intro text",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "An advanced endocrinology centre for diabetes and hormonal disorders, led by a doctor who believes the best care starts with listening."
+  },
+  {
+   "page": "about",
+   "key": "t03",
+   "label": "Small label above heading",
+   "kind": "text",
+   "group": "Dr. Akanksha Gautam",
+   "default": "Her story"
+  },
+  {
+   "page": "about",
+   "key": "t04",
+   "label": "Section heading",
+   "kind": "text",
+   "group": "Dr. Akanksha Gautam",
+   "default": "Dr. Akanksha Gautam"
+  },
+  {
+   "page": "about",
+   "key": "t05",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Dr. Akanksha Gautam",
+   "default": "I am a specialist in endocrinology (diabetes, thyroid and hormonal diseases), trained at the Postgraduate Institute of Medical Education and Research, Chandigarh. I have been practising endocrinology for 10 years, with multiple research publications in national and international journals."
+  },
+  {
+   "page": "about",
+   "key": "t06",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Dr. Akanksha Gautam",
+   "default": "Working at one of the country’s most prestigious institutes taught me to handle complicated cases with ease. Endocrinology keeps advancing, so staying up to date is the motto of our centre. I’m passionate about holistic, quality care for every patient."
+  },
+  {
+   "page": "about",
+   "key": "t07",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Dr. Akanksha Gautam",
+   "default": "Areas of expertise"
+  },
+  {
+   "page": "about",
+   "key": "t08",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Dr. Akanksha Gautam",
+   "default": "Training and career"
+  },
+  {
+   "page": "about",
+   "key": "t09",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Dr. Akanksha Gautam",
+   "default": "MBBS"
+  },
+  {
+   "page": "about",
+   "key": "t10",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Dr. Akanksha Gautam",
+   "default": "Government Medical College and Hospital, Chandigarh"
+  },
+  {
+   "page": "about",
+   "key": "t11",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Dr. Akanksha Gautam",
+   "default": "MD Medicine"
+  },
+  {
+   "page": "about",
+   "key": "t12",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Dr. Akanksha Gautam",
+   "default": "IGMC Shimla"
+  },
+  {
+   "page": "about",
+   "key": "t13",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Dr. Akanksha Gautam",
+   "default": "Senior Resident"
+  },
+  {
+   "page": "about",
+   "key": "t14",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Dr. Akanksha Gautam",
+   "default": "GMCH Chandigarh, AIIMS New Delhi, Safdarjung Hospital"
+  },
+  {
+   "page": "about",
+   "key": "t15",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Dr. Akanksha Gautam",
+   "default": "DM Endocrinology"
+  },
+  {
+   "page": "about",
+   "key": "t16",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Dr. Akanksha Gautam",
+   "default": "PGIMER, Chandigarh"
+  },
+  {
+   "page": "about",
+   "key": "t17",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Dr. Akanksha Gautam",
+   "default": "Work experience"
+  },
+  {
+   "page": "about",
+   "key": "t18",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Dr. Akanksha Gautam",
+   "default": "Consultant Endocrinologist"
+  },
+  {
+   "page": "about",
+   "key": "t19",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Dr. Akanksha Gautam",
+   "default": "Gini Health, Sector 69, Mohali (July 2022 to December 2022)"
+  },
+  {
+   "page": "about",
+   "key": "t20",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Dr. Akanksha Gautam",
+   "default": "Consultant Endocrinologist"
+  },
+  {
+   "page": "about",
+   "key": "t21",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Dr. Akanksha Gautam",
+   "default": "Neelam Hospital, Rajpura (January 2023 to August 2023)"
+  },
+  {
+   "page": "about",
+   "key": "t22",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Dr. Akanksha Gautam",
+   "default": "Consultant Endocrinologist"
+  },
+  {
+   "page": "about",
+   "key": "t23",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Dr. Akanksha Gautam",
+   "default": "Livasa Hospital, Mohali (September 2023 to present)"
+  },
+  {
+   "page": "about",
+   "key": "t24",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Dr. Akanksha Gautam",
+   "default": "Memberships"
+  },
+  {
+   "page": "about",
+   "key": "t25",
+   "label": "Small label above heading",
+   "kind": "text",
+   "group": "Gentle, caring and dedicated to your comfort",
+   "default": "Our team"
+  },
+  {
+   "page": "about",
+   "key": "t26",
+   "label": "Section heading",
+   "kind": "text",
+   "group": "Gentle, caring and dedicated to your comfort",
+   "default": "Gentle, caring and dedicated to your comfort"
+  },
+  {
+   "page": "about",
+   "key": "t27",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Gentle, caring and dedicated to your comfort",
+   "default": "From your first call to every follow-up, our team makes sure your care feels personal, organised and easy."
+  },
+  {
+   "page": "about",
+   "key": "t28",
+   "label": "Small label above heading",
+   "kind": "text",
+   "group": "Why families choose Avanya",
+   "default": "Our promise"
+  },
+  {
+   "page": "about",
+   "key": "t29",
+   "label": "Section heading",
+   "kind": "text",
+   "group": "Why families choose Avanya",
+   "default": "Why families choose Avanya"
+  },
+  {
+   "page": "about",
+   "key": "t30",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Why families choose Avanya",
+   "default": "We value your time"
+  },
+  {
+   "page": "about",
+   "key": "t31",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Why families choose Avanya",
+   "default": "Fixed slots and an organised clinic so you’re seen promptly."
+  },
+  {
+   "page": "about",
+   "key": "t32",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Why families choose Avanya",
+   "default": "Truly personal care"
+  },
+  {
+   "page": "about",
+   "key": "t33",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Why families choose Avanya",
+   "default": "A plan built around your history, lifestyle and goals."
+  },
+  {
+   "page": "about",
+   "key": "t34",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Why families choose Avanya",
+   "default": "Affordable excellence"
+  },
+  {
+   "page": "about",
+   "key": "t35",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Why families choose Avanya",
+   "default": "The most advanced treatment at fair, transparent prices."
+  },
+  {
+   "page": "conditions",
+   "key": "t01",
+   "label": "Page heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Explore your endocrine system"
+  },
+  {
+   "page": "conditions",
+   "key": "t02",
+   "label": "Intro text",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "Tap a numbered point on the body to see the conditions Dr. Akanksha treats there."
+  },
+  {
+   "page": "conditions",
+   "key": "t03",
+   "label": "Small label above heading",
+   "kind": "text",
+   "group": "Everything we treat",
+   "default": "All conditions"
+  },
+  {
+   "page": "conditions",
+   "key": "t04",
+   "label": "Section heading",
+   "kind": "text",
+   "group": "Everything we treat",
+   "default": "Everything we treat"
+  },
+  {
+   "page": "conditions",
+   "key": "t05",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Everything we treat",
+   "default": "Not sure where your symptoms fit? The 1-minute health check can help."
+  },
+  {
+   "page": "services",
+   "key": "t01",
+   "label": "Page heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Everything your treatment needs, under one roof"
+  },
+  {
+   "page": "services",
+   "key": "t02",
+   "label": "Intro text",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "Our focus is to make quality healthcare accessible and affordable."
+  },
+  {
+   "page": "services",
+   "key": "t03",
+   "label": "Small label above heading",
+   "kind": "text",
+   "group": "Your visit, step by step",
+   "default": "How we work"
+  },
+  {
+   "page": "services",
+   "key": "t04",
+   "label": "Section heading",
+   "kind": "text",
+   "group": "Your visit, step by step",
+   "default": "Your visit, step by step"
+  },
+  {
+   "page": "services",
+   "key": "t05",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Your visit, step by step",
+   "default": "Book an appointment"
+  },
+  {
+   "page": "services",
+   "key": "t06",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Your visit, step by step",
+   "default": "Choose a convenient date and time online, by phone or on WhatsApp."
+  },
+  {
+   "page": "services",
+   "key": "t07",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Your visit, step by step",
+   "default": "Checkup"
+  },
+  {
+   "page": "services",
+   "key": "t08",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Your visit, step by step",
+   "default": "The specialist takes your history and examines you. Bring old reports and medicines."
+  },
+  {
+   "page": "services",
+   "key": "t09",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Your visit, step by step",
+   "default": "Get a prescription"
+  },
+  {
+   "page": "services",
+   "key": "t10",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Your visit, step by step",
+   "default": "A personalised plan with medicines and lifestyle counselling."
+  },
+  {
+   "page": "services",
+   "key": "t11",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Your visit, step by step",
+   "default": "Payment"
+  },
+  {
+   "page": "services",
+   "key": "t12",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Your visit, step by step",
+   "default": "Collect your medicines from our pharmacy and complete billing."
+  },
+  {
+   "page": "services",
+   "key": "t13",
+   "label": "Small label above heading",
+   "kind": "text",
+   "group": "A diet plan you can actually follow",
+   "default": "Dietary counselling"
+  },
+  {
+   "page": "services",
+   "key": "t14",
+   "label": "Section heading",
+   "kind": "text",
+   "group": "A diet plan you can actually follow",
+   "default": "A diet plan you can actually follow"
+  },
+  {
+   "page": "services",
+   "key": "t15",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "A diet plan you can actually follow",
+   "default": "Food is medicine in diabetes, PCOD and weight management. Our team builds a personalised plan around the food you already enjoy, and reviews it with you at every visit."
+  },
+  {
+   "page": "check",
+   "key": "t01",
+   "label": "Page heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "How are you feeling?"
+  },
+  {
+   "page": "check",
+   "key": "t02",
+   "label": "Intro text",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "Five quick questions to see which hormone checks may be worth discussing with Dr. Akanksha. A helpful starting point, not a diagnosis."
+  },
+  {
+   "page": "check",
+   "key": "t03",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Why take it?"
+  },
+  {
+   "page": "check",
+   "key": "t04",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "Tiredness, weight change or irregular periods are easy to brush off. This check helps you put symptoms into words before your visit."
+  },
+  {
+   "page": "gallery",
+   "key": "t01",
+   "label": "Page heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Inside Avanya Healthcare"
+  },
+  {
+   "page": "gallery",
+   "key": "t02",
+   "label": "Intro text",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "Our clinic, our team and the space where your care happens."
+  },
+  {
+   "page": "videos",
+   "key": "t01",
+   "label": "Page heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Learn with Dr. Akanksha"
+  },
+  {
+   "page": "videos",
+   "key": "t02",
+   "label": "Intro text",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "Short, practical videos on diabetes, glucose, food and everyday health, in English and Hindi. Tap any video to watch."
+  },
+  {
+   "page": "videos",
+   "key": "t03",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "New videos every week"
+  },
+  {
+   "page": "videos",
+   "key": "t04",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "Follow Avanya Healthcare on Instagram for the latest tips from Dr. Akanksha."
+  },
+  {
+   "page": "privacy",
+   "key": "t01",
+   "label": "Page heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Privacy Policy"
+  },
+  {
+   "page": "privacy",
+   "key": "t02",
+   "label": "Intro text",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "Your health information is personal. Here is how we handle what you share with us."
+  },
+  {
+   "page": "privacy",
+   "key": "t03",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "Last updated: 30 November 2026"
+  },
+  {
+   "page": "privacy",
+   "key": "t04",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Who we are"
+  },
+  {
+   "page": "privacy",
+   "key": "t05",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "This website is run by Avanya Healthcare (Dr. Akanksha Gautam), SCO 421, South Ex 2, TDI City, Sector 117, Mohali, Punjab. Contact: 62838 53567, avanyahealthcare@gmail.com."
+  },
+  {
+   "page": "privacy",
+   "key": "t06",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "What we collect"
+  },
+  {
+   "page": "privacy",
+   "key": "t07",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "When you book an appointment, request a callback or send a message, we collect the details you enter: name, mobile number, age, the health concern you choose, your preferred consultation date and time, any notes you add, and, if you use the health check, your answers to it. We also record basic technical information (IP address and browser type) to protect the website from spam and misuse."
+  },
+  {
+   "page": "privacy",
+   "key": "t08",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "The health check, blood glucose simulator and breathing exercise run entirely in your browser. Nothing you enter in them is sent to us unless you submit a form."
+  },
+  {
+   "page": "privacy",
+   "key": "t09",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Why we use it"
+  },
+  {
+   "page": "privacy",
+   "key": "t10",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "Only to respond to your request: to contact you, schedule your consultation and prepare for it. We do not use your information for advertising, and we never sell it."
+  },
+  {
+   "page": "privacy",
+   "key": "t11",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Consent"
+  },
+  {
+   "page": "privacy",
+   "key": "t12",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "We only process your details after you tick the consent box on a form. You can withdraw consent at any time by contacting us, and we will stop using your details and delete them unless we must keep them by law."
+  },
+  {
+   "page": "privacy",
+   "key": "t13",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "How we store and protect it"
+  },
+  {
+   "page": "privacy",
+   "key": "t14",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "Submissions are stored in a secure, access-controlled cloud database. Only authorised clinic staff can view them. Data is encrypted in transit."
+  },
+  {
+   "page": "privacy",
+   "key": "t15",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "How long we keep it"
+  },
+  {
+   "page": "privacy",
+   "key": "t16",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "We keep enquiry and appointment requests only as long as needed to respond and to maintain appropriate medical and administrative records, after which they are deleted."
+  },
+  {
+   "page": "privacy",
+   "key": "t17",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Who we share it with"
+  },
+  {
+   "page": "privacy",
+   "key": "t18",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "We do not share your information with third parties, except trusted service providers who host our website, database and email notifications on our behalf, under confidentiality obligations, or where the law requires it."
+  },
+  {
+   "page": "privacy",
+   "key": "t19",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Your rights"
+  },
+  {
+   "page": "privacy",
+   "key": "t20",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "You can ask to see, correct or delete your information, or to withdraw consent, by calling 62838 53567 or emailing avanyahealthcare@gmail.com. We handle personal data in line with applicable Indian law, including the Digital Personal Data Protection Act, 2023."
+  },
+  {
+   "page": "privacy",
+   "key": "t21",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Medical disclaimer"
+  },
+  {
+   "page": "privacy",
+   "key": "t22",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "Content on this website, including videos, the health check and the simulator, is for general awareness only. It is not a diagnosis or a substitute for a consultation with a doctor. In an emergency, call 112 or go to the nearest hospital."
+  },
+  {
+   "page": "contact",
+   "key": "t01",
+   "label": "Page heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Let’s get in touch"
+  },
+  {
+   "page": "contact",
+   "key": "t02",
+   "label": "Intro text",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "Send us your details or call, and our team will get back to you shortly."
+  },
+  {
+   "page": "contact",
+   "key": "t03",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Address"
+  },
+  {
+   "page": "contact",
+   "key": "t04",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Call or WhatsApp"
+  },
+  {
+   "page": "contact",
+   "key": "t05",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Consultations"
+  },
+  {
+   "page": "contact",
+   "key": "t06",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "Dr. Akanksha is currently taking online consultations. Book online, call or WhatsApp us and we’ll confirm a time."
+  },
+  {
+   "page": "contact",
+   "key": "t07",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Send us a message"
+  },
+  {
+   "page": "contact",
+   "key": "t08",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Find us"
+  },
+  {
+   "page": "book",
+   "key": "t01",
+   "label": "Page heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Book your consultation"
+  },
+  {
+   "page": "book",
+   "key": "t02",
+   "label": "Intro text",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "It takes under a minute. The clinic confirms your consultation time by phone or WhatsApp."
+  },
+  {
+   "page": "book",
+   "key": "t03",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Online consultations"
+  },
+  {
+   "page": "book",
+   "key": "t04",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "Dr. Akanksha is currently consulting online. Send a request and the clinic will confirm a time with you."
+  },
+  {
+   "page": "book",
+   "key": "t05",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "What would you like help with?"
+  },
+  {
+   "page": "book",
+   "key": "t06",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "How and when would you like to consult?"
+  },
+  {
+   "page": "book",
+   "key": "t07",
+   "label": "Paragraph",
+   "kind": "textarea",
+   "group": "Top of page",
+   "default": "The clinic will confirm the exact time with you."
+  },
+  {
+   "page": "book",
+   "key": "t08",
+   "label": "Sub-heading",
+   "kind": "text",
+   "group": "Top of page",
+   "default": "Your details"
+  }
+ ],
+ "images": [
+  {
+   "page": "home",
+   "key": "drPortrait",
+   "label": "Dr. Akanksha Gautam, endocrinologist",
+   "default": "/img/drPortrait.webp"
+  },
+  {
+   "page": "home",
+   "key": "headshot",
+   "label": "Dr. Akanksha Gautam, DM Endocrinology",
+   "default": "/img/headshot.webp"
+  },
+  {
+   "page": "home",
+   "key": "consultReview",
+   "label": "Dr. Akanksha reviewing a patient’s reports",
+   "default": "/img/consultReview.webp"
+  },
+  {
+   "page": "home",
+   "key": "consultDesk",
+   "label": "Dr. Akanksha preparing a personalised plan",
+   "default": "/img/consultDesk.webp"
+  },
+  {
+   "page": "home",
+   "key": "staffWriting",
+   "label": "Avanya team preparing your reports",
+   "default": "/img/staffWriting.webp"
+  },
+  {
+   "page": "about",
+   "key": "aboutPortrait",
+   "label": "Dr. Akanksha Gautam, endocrinologist",
+   "default": "/img/aboutPortrait.webp"
+  },
+  {
+   "page": "about",
+   "key": "team",
+   "label": "The Avanya Healthcare team",
+   "default": "/img/team.webp"
+  },
+  {
+   "page": "services",
+   "key": "pharmacy",
+   "label": "Avanya in-house pharmacy",
+   "default": "/img/pharmacy.webp"
+  },
+  {
+   "page": "services",
+   "key": "staffWriting",
+   "label": "Avanya team member preparing a diet plan",
+   "default": "/img/staffWriting.webp"
+  },
+  {
+   "page": "contact",
+   "key": "drDesk",
+   "label": "Dr. Akanksha Gautam",
+   "default": "/img/drDesk.webp"
+  }
+ ],
+ "imageDefaults": {
+  "storefront": "/img/storefront.webp",
+  "drCorridor": "/img/drCorridor.webp",
+  "drReception": "/img/drReception.webp",
+  "staffDesk": "/img/staffDesk.webp",
+  "staffWriting": "/img/staffWriting.webp",
+  "lounge": "/img/lounge.webp",
+  "team": "/img/team.webp",
+  "pharmacy": "/img/pharmacy.webp",
+  "reception": "/img/reception.webp",
+  "drDesk": "/img/drDesk.webp",
+  "reception2": "/img/reception2.webp",
+  "drPortrait": "/img/drPortrait.webp",
+  "logo": "/img/logo.svg",
+  "consultTalk": "/img/consultTalk.webp",
+  "consultDesk": "/img/consultDesk.webp",
+  "consultReview": "/img/consultReview.webp",
+  "headshot": "/img/headshot.webp",
+  "vp_diabetes-and-oral-health": "/videos/posters/diabetes-and-oral-health.webp",
+  "vp_diwali-with-diabetes": "/videos/posters/diwali-with-diabetes.webp",
+  "vp_exercise-most-powerful-medicine": "/videos/posters/exercise-most-powerful-medicine.webp",
+  "vp_fasting-safely-with-diabetes": "/videos/posters/fasting-safely-with-diabetes.webp",
+  "vp_h1n1-flu-and-diabetes": "/videos/posters/h1n1-flu-and-diabetes.webp",
+  "vp_habits-that-raise-blood-glucose": "/videos/posters/habits-that-raise-blood-glucose.webp",
+  "vp_kidney-health-protect-your-kidneys": "/videos/posters/kidney-health-protect-your-kidneys.webp",
+  "vp_kids-screen-time-insulin-resistance": "/videos/posters/kids-screen-time-insulin-resistance.webp",
+  "vp_managing-diabetes-daily-habits": "/videos/posters/managing-diabetes-daily-habits.webp",
+  "vp_sugar-free-labels-diabetes": "/videos/posters/sugar-free-labels-diabetes.webp",
+  "vp_sugar-vs-artificial-sweeteners-stevia": "/videos/posters/sugar-vs-artificial-sweeteners-stevia.webp",
+  "aboutPortrait": "/img/aboutPortrait.webp"
+ },
+ "collections": {
+  "CONDITIONS": [
+   [
+    "Diabetes mellitus",
+    "drop",
+    "Affects how the body uses blood glucose. Unmanaged, it can lead to kidney disease, nerve damage, eye problems, stroke and heart disease.",
+    "Diabetes"
+   ],
+   [
+    "Thyroid disorders",
+    "butterfly",
+    "Too much or too little thyroid hormone causes fatigue, lethargy, constipation and menstrual problems.",
+    "Thyroid"
+   ],
+   [
+    "PCOD",
+    "flower",
+    "A hormonal disorder in women of reproductive age, causing irregular periods, excess hair, acne and infertility.",
+    "PCOD"
+   ],
+   [
+    "Obesity",
+    "scale",
+    "Usually from taking in more calories than you burn, but sometimes a sign of an underlying endocrine disorder.",
+    "Weight or obesity"
+   ],
+   [
+    "Osteoporosis",
+    "bone",
+    "Bones become weak and fragile and may fracture. It can affect young people too.",
+    "Bone health"
+   ],
+   [
+    "Short stature",
+    "grow",
+    "A child shorter than their peers may have a hormonal cause. Timely treatment means normal height gain.",
+    "Child growth or puberty"
+   ],
+   [
+    "Pituitary tumours",
+    "brain",
+    "Problems with the master gland can affect prolactin, growth hormone, cortisol, sex hormones and thyroid function.",
+    "Other hormonal problem"
+   ],
+   [
+    "Adrenal disorders",
+    "kidney",
+    "Adrenal hormones regulate blood pressure and the stress response. Too much or too little causes serious disease.",
+    "Other hormonal problem"
+   ],
+   [
+    "Early or delayed puberty",
+    "child",
+    "Puberty that starts too early or too late signals a hormonal imbalance that needs evaluation.",
+    "Child growth or puberty"
+   ],
+   [
+    "Metabolic bone diseases",
+    "bone",
+    "Genetics, hormones, tumours, diet or drugs can change how bone cells work and how bones grow.",
+    "Bone health"
+   ],
+   [
+    "Hormone imbalance",
+    "wave",
+    "Puberty, ageing, pregnancy, genetics and some medicines all shift hormone levels. A specialist keeps them stable.",
+    "Other hormonal problem"
+   ]
+  ],
+  "SERVICES": [
+   [
+    "advice",
+    "Expert advice",
+    "Advice from a highly qualified and experienced endocrinologist."
+   ],
+   [
+    "diet",
+    "Dietary counselling",
+    "A personalised diet plan that’s effective and easy to follow."
+   ],
+   [
+    "lab",
+    "Sample collection",
+    "Blood samples collected at home or in the clinic, so testing is easy."
+   ],
+   [
+    "ecg",
+    "ECG",
+    "A simple, painless test of your heart’s electrical activity."
+   ],
+   [
+    "daycare",
+    "Daycare procedures",
+    "Wound dressings, intravenous drips and injections by experienced staff."
+   ],
+   [
+    "foot",
+    "Diabetic foot care",
+    "Learn how to protect your feet from wounds and infections."
+   ],
+   [
+    "eye",
+    "Fundus examination",
+    "Eye screening for diabetic retinopathy, a leading cause of preventable blindness."
+   ]
+  ],
+  "GALLERY": [
+   [
+    "headshot",
+    "Dr. Akanksha Gautam",
+    "doctor"
+   ],
+   [
+    "consultDesk",
+    "Planning your treatment",
+    "doctor"
+   ],
+   [
+    "consultReview",
+    "Reviewing reports with care",
+    "doctor"
+   ],
+   [
+    "reception",
+    "Reception",
+    "clinic"
+   ],
+   [
+    "drDesk",
+    "Dr. Akanksha in her consultation room",
+    "doctor"
+   ],
+   [
+    "team",
+    "The Avanya team",
+    "team"
+   ],
+   [
+    "lounge",
+    "Waiting lounge",
+    "clinic"
+   ],
+   [
+    "drCorridor",
+    "Dr. Akanksha Gautam",
+    "doctor"
+   ],
+   [
+    "pharmacy",
+    "In-house pharmacy",
+    "clinic"
+   ],
+   [
+    "staffDesk",
+    "Our care team",
+    "team"
+   ],
+   [
+    "drReception",
+    "Dr. Akanksha at the centre",
+    "doctor"
+   ],
+   [
+    "staffWriting",
+    "Consultation and counselling",
+    "team"
+   ],
+   [
+    "drPortrait",
+    "Dr. Akanksha Gautam, DM Endocrinology",
+    "doctor"
+   ],
+   [
+    "reception2",
+    "Front desk",
+    "clinic"
+   ]
+  ],
+  "REVIEWS": [
+   [
+    "Sudhanshu Gupta",
+    "Family of patients",
+    "Dr Akanksha Gautam is incredible. Not only has she taken great care of my parents’ health, she is lovely to speak with and understands the patient’s situation very well."
+   ],
+   [
+    "Vatan Deep Pareek",
+    "Son of a patient with diabetes",
+    "The treatment helped my mother so much, and she is available for her patients whenever required. Really liked the environment of the clinic. Highly recommended."
+   ],
+   [
+    "Poonam Aggarwal",
+    "Daughter of patients",
+    "A very nice and cooperative doctor. She listens and treats the patient so politely. Her knowledge is super."
+   ],
+   [
+    "Geetu",
+    "Patient",
+    "The staff is helpful and kind. It’s rare to find a doctor with such a personal touch and quality of medical care. Highly recommended."
+   ],
+   [
+    "Sukhman Maan",
+    "Patient",
+    "A professional expert you can rely on without second thoughts. Great behaviour from the doctor and the staff."
+   ],
+   [
+    "Yash Kaur",
+    "Patient",
+    "Best diabetes doctor in Kharar. The treatment recommendations have been very helpful for me."
+   ],
+   [
+    "Ankriti Yaduvanshi",
+    "Daughter of a patient",
+    "She is very caring, soft-spoken and dedicated. I really like the way she takes care of her patients."
+   ],
+   [
+    "Vishal Watts",
+    "Patient",
+    "Staff and environment are good. Dr Akanksha’s way of dealing with patients is the best."
+   ],
+   [
+    "Rajni Kumari",
+    "Patient",
+    "She is a very kind and compassionate doctor."
+   ]
+  ],
+  "FAQ_HOME": [
+   [
+    "Which conditions does Dr. Akanksha treat?",
+    "Diabetes in adults and children, thyroid disorders, PCOD, obesity, osteoporosis and other bone disorders, short stature, early or delayed puberty, and adrenal and pituitary diseases."
+   ],
+   [
+    "Do you offer online consultations?",
+    "Yes. Dr. Akanksha is currently offering online consultations. Book online, call or WhatsApp us, and the clinic will confirm a time with you."
+   ],
+   [
+    "Do you treat children?",
+    "Yes. Dr. Akanksha treats diabetes in children, short stature and puberty disorders. Early evaluation gives the best results."
+   ],
+   [
+    "What should I bring to my first visit?",
+    "Any previous reports and prescriptions, the medicines you currently take, and your blood glucose log if you keep one."
+   ],
+   [
+    "How do tests work?",
+    "Sample collection is available at home and in the clinic, along with ECG, fundus examination and diabetic foot checks."
+   ]
+  ],
+  "FAQ_SERVICES": [
+   [
+    "How do I book an appointment?",
+    "Request an appointment online in under a minute, or call or WhatsApp 62838 53567. The clinic will confirm the time with you."
+   ],
+   [
+    "Do I need a referral?",
+    "No referral is needed. You can book directly with Dr. Akanksha."
+   ],
+   [
+    "Is dietary counselling included?",
+    "A personalised diet plan is part of our care for diabetes, PCOD and weight management. Ask at your visit."
+   ],
+   [
+    "Where is the clinic?",
+    "SCO 421, South Ex 2, TDI City, Sector 117, Mohali."
+   ]
+  ],
+  "VIDEOS": [
+   [
+    "managing-diabetes-daily-habits",
+    "Managing diabetes, one habit at a time",
+    "Eating well, taking medicines on time and quitting smoking: the daily habits that keep diabetes under control.",
+    "diabetes",
+    "English",
+    "1:04"
+   ],
+   [
+    "kidney-health-protect-your-kidneys",
+    "Your kidneys work 24/7",
+    "How high glucose and blood pressure strain your kidneys, and the small steps that protect them for life.",
+    "diabetes",
+    "English",
+    "1:00"
+   ],
+   [
+    "fasting-safely-with-diabetes",
+    "Fasting safely with diabetes",
+    "Planning a festival fast? Why medicines may need adjusting with your doctor, how to avoid dehydration, and when to check your glucose.",
+    "diabetes",
+    "Hindi",
+    "1:38"
+   ],
+   [
+    "h1n1-flu-and-diabetes",
+    "H1N1 flu and diabetes",
+    "Why flu can disturb blood glucose, when ketones matter, and the hygiene habits that protect you.",
+    "diabetes",
+    "English",
+    "1:08"
+   ],
+   [
+    "diabetes-and-oral-health",
+    "Diabetes and your teeth",
+    "How high blood glucose affects your gums and teeth, and how to keep a healthy smile.",
+    "diabetes",
+    "Hindi",
+    "0:49"
+   ],
+   [
+    "sugar-free-labels-diabetes",
+    "Are ‘sugar-free’ labels really safe?",
+    "How to read the labels on packaged snacks and drinks before trusting a sugar-free claim.",
+    "food",
+    "Hindi",
+    "0:59"
+   ],
+   [
+    "sugar-vs-artificial-sweeteners-stevia",
+    "Sugar or artificial sweeteners?",
+    "Stevia and plant-based sweeteners compared with sugar, and why moderation still matters.",
+    "food",
+    "Hindi",
+    "0:48"
+   ],
+   [
+    "diwali-with-diabetes",
+    "Enjoying Diwali with diabetes",
+    "Enjoy festive food wisely: fill up on fibre and vegetables, and keep sweets to small portions.",
+    "food",
+    "Hindi",
+    "0:51"
+   ],
+   [
+    "exercise-most-powerful-medicine",
+    "Exercise: your most powerful medicine",
+    "How brisk walking and staying active improve glucose control and support weight loss.",
+    "lifestyle",
+    "English",
+    "1:03"
+   ],
+   [
+    "habits-that-raise-blood-glucose",
+    "Habits that quietly raise your blood glucose",
+    "From late-night scrolling to poor sleep, the everyday habits that push glucose up and drain your energy.",
+    "lifestyle",
+    "English",
+    "0:55"
+   ],
+   [
+    "kids-screen-time-insulin-resistance",
+    "Children’s screen time and insulin resistance",
+    "Why long hours on screens can raise a child’s risk of insulin resistance, and how active play helps.",
+    "children",
+    "Hindi",
+    "1:06"
+   ]
+  ],
+  "CF": [
+   {
+    "id": "diabetes",
+    "name": "Diabetes",
+    "icon": "drop",
+    "img": "drDesk",
+    "tag": "Adults and children",
+    "line": "Keep blood glucose steady and protect your eyes, kidneys, nerves and heart for the long run.",
+    "signs": [
+     "Constant thirst",
+     "Frequent urination",
+     "Tiredness",
+     "Slow-healing wounds",
+     "Tingling feet"
+    ],
+    "help": [
+     "Glucose and HbA1c tests, with home or in-clinic sample collection",
+     "A diet plan built around the food you enjoy",
+     "Diabetic foot care and fundus eye checks"
+    ],
+    "concern": "Diabetes"
+   },
+   {
+    "id": "thyroid",
+    "name": "Thyroid",
+    "icon": "butterfly",
+    "img": "drReception",
+    "tag": "Hypo and hyperthyroidism",
+    "line": "Too much or too little thyroid hormone affects energy, weight, mood and periods.",
+    "signs": [
+     "Fatigue",
+     "Weight change",
+     "Feeling cold or hot",
+     "Hair fall",
+     "Period changes"
+    ],
+    "help": [
+     "Thyroid profile testing",
+     "Careful dose adjustment",
+     "Regular follow-up to keep levels stable"
+    ],
+    "concern": "Thyroid"
+   },
+   {
+    "id": "pcod",
+    "name": "PCOD",
+    "icon": "flower",
+    "img": "drCorridor",
+    "tag": "Women’s hormones",
+    "line": "A common hormonal disorder that can affect periods, skin, weight and fertility.",
+    "signs": [
+     "Irregular periods",
+     "Acne",
+     "Excess facial hair",
+     "Weight gain",
+     "Difficulty conceiving"
+    ],
+    "help": [
+     "Full hormone evaluation",
+     "Lifestyle and diet counselling",
+     "Long-term, personalised management"
+    ],
+    "concern": "PCOD"
+   },
+   {
+    "id": "weight",
+    "name": "Weight and obesity",
+    "icon": "scale",
+    "img": "staffWriting",
+    "tag": "Metabolic health",
+    "line": "Sometimes weight gain has a hormonal cause. Finding it changes everything.",
+    "signs": [
+     "Weight gain despite effort",
+     "Low energy",
+     "Strong cravings"
+    ],
+    "help": [
+     "Screening for hormonal causes",
+     "A realistic, personalised diet plan",
+     "Steady follow-up and support"
+    ],
+    "concern": "Weight or obesity"
+   },
+   {
+    "id": "bones",
+    "name": "Bone health",
+    "icon": "bone",
+    "img": "drPortrait",
+    "tag": "Osteoporosis and calcium",
+    "line": "Weak bones often give no warning until a fracture. Early checks protect you.",
+    "signs": [
+     "Fracture after a minor fall",
+     "Back pain",
+     "Loss of height"
+    ],
+    "help": [
+     "Vitamin D and calcium assessment",
+     "Bone density evaluation",
+     "A plan to strengthen bones"
+    ],
+    "concern": "Bone health"
+   },
+   {
+    "id": "growth",
+    "name": "Child growth",
+    "icon": "grow",
+    "img": "team",
+    "tag": "Short stature and puberty",
+    "line": "Timely treatment helps children reach their natural height and develop on track.",
+    "signs": [
+     "Shorter than classmates",
+     "Puberty too early",
+     "Puberty too late"
+    ],
+    "help": [
+     "Detailed growth assessment",
+     "Hormone evaluation for children",
+     "Timely, gentle treatment"
+    ],
+    "concern": "Child growth or puberty"
+   }
+  ],
+  "MQ": [
+   "PGI-trained endocrinologist",
+   "Sample collection (home and in-clinic)",
+   "ECG",
+   "Diet counselling",
+   "Diabetic foot care",
+   "Fundus examination",
+   "Online consultations",
+   "Multiple research publications"
+  ],
+  "DRAGSET": [
+   [
+    "lounge",
+    "Waiting lounge"
+   ],
+   [
+    "drCorridor",
+    "Dr. Akanksha Gautam"
+   ],
+   [
+    "team",
+    "The Avanya team"
+   ],
+   [
+    "staffDesk",
+    "Our care team"
+   ]
+  ]
+ },
+ "settings": {
+  "phone": "6283853567",
+  "email": "avanyahealthcare@gmail.com",
+  "address": "SCO 421, South Ex 2, TDI City, Sector 117, Mohali",
+  "address_short": "South Ex 2, TDI City, Sector 117, Mohali",
+  "instagram": "https://instagram.com/avanyahealthcare_",
+  "facebook": "https://www.facebook.com/avanyahealthcare",
+  "topbar_note": "Online consultations available",
+  "in_clinic": false,
+  "ga4_id": "",
+  "gsc_verification": "",
+  "bing_verification": "",
+  "default_og_image": "/img/og-image.jpg",
+  "site_title_suffix": "Avanya Healthcare",
+  "org_description": "",
+  "head_code": ""
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "avanya-healthcare-website",
+  "private": true,
+  "description": "Avanya Healthcare website: CMS-rendered pages + Vercel serverless API + Supabase",
+  "engines": {
+    "node": "22.x"
+  }
+}
